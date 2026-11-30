@@ -69,7 +69,7 @@ const stessoAssetto = (a: AssettoPermessi, b: AssettoPermessi) =>
     <!-- I tre livelli, spiegati una volta: il resto della pagina li dà per noti. -->
     <ul class="livelli" aria-label="Livelli di accesso">
       <li><span class="state">Socio</span> Nessun permesso: area personale e newsletter. È il livello di chi si iscrive da solo.</li>
-      <li><span class="state redazione">Redazione</span> Uno o più permessi sui contenuti o sull'amministrazione, assegnati qui.</li>
+      <li><span class="state redazione">Redazione</span> Uno o più permessi sui contenuti o sull’amministrazione, assegnati qui.</li>
       <li><span class="state on">Direzione</span> Controllo completo, compresa questa pagina.</li>
     </ul>
 
@@ -104,7 +104,7 @@ const stessoAssetto = (a: AssettoPermessi, b: AssettoPermessi) =>
         <label class="check direzione">
           <span class="spunta"><input type="checkbox" [checked]="r.attuale.direzione" [disabled]="eMe(r)"
                  (change)="impostaDirezione(r, $any($event.target).checked)" /><span class="casella" aria-hidden="true"></span></span>
-          <span><strong>Direzione</strong> — controllo completo della piattaforma, compresi i permessi
+          <span><strong>Direzione</strong>: controllo completo della piattaforma, compresi i permessi
             @if (eMe(r)) { <em>(non puoi toglierla a te stesso)</em> }</span>
         </label>
 
@@ -162,7 +162,7 @@ const stessoAssetto = (a: AssettoPermessi, b: AssettoPermessi) =>
       @else if (visibili().length === 0) { <p class="empty">Nessuna persona con questi filtri.</p> }
       @else {
         <table>
-          <caption class="sr-only">Permessi dell'area {{ area().nome }} per persona</caption>
+          <caption class="sr-only">Permessi dell’area {{ area().nome }} per persona</caption>
           <thead>
             <tr>
               <th scope="col" class="col-persona">Persona</th>

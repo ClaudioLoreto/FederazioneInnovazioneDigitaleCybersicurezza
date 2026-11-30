@@ -5,12 +5,12 @@
 //  Il velo non tocca MAI il contenuto: agisce su due sole cose.
 //   1. L'attributo data-theme sul tag <html>, che attiva uno dei tre veli
 //      predefiniti scritti in styles/_themes.scss.
-//   2. Per il velo personalizzato, l'iniezione delle rampe di tono (--D-*,
+//   2. Per il velo personalizzato, l’iniezione delle rampe di tono (--D-*,
 //      --L-*, --B-*) e dei token di forma come stili inline su <html>, che
 //      hanno la precedenza sui veli predefiniti.
 //
-//  Fonte di verità: il backend (GET /api/tema/attivo). All'avvio applichiamo
-//  l'ultima configurazione nota, salvata nel browser, per evitare il lampo di
+//  Fonte di verità: il backend (GET /api/tema/attivo). All’avvio applichiamo
+//  l’ultima configurazione nota, salvata nel browser, per evitare il lampo di
 //  colori sbagliati (anti-FOUC); poi ci allineiamo al server.
 //
 //  VINCOLO PALETTE: i colori sono solo i 4 istituzionali; le coppie illeggibili
@@ -36,7 +36,7 @@ export interface EsitoContrasto {
   problemi: string[];
 }
 
-/** Chiave con cui l'ultima configurazione viene ricordata nel browser. */
+/** Chiave con cui l’ultima configurazione viene ricordata nel browser. */
 const THEME_KEY = 'fidc.theme.config';
 
 /** I 4 colori istituzionali: le uniche combinazioni ammesse. */
@@ -90,7 +90,7 @@ const TOKEN_VELO = [
   '--font-display', '--font-body'
 ];
 
-/** Singleton: una sola regia del velo per tutta l'applicazione. */
+/** Singleton: una sola regia del velo per tutta l’applicazione. */
 @Injectable({ providedIn: 'root' })
 export class ThemeService {
   private readonly api = inject(FidcApiService);
@@ -116,7 +116,7 @@ export class ThemeService {
   carica(): void {
     this.api.getTemaAttivo().subscribe({
       next: (cfg) => this.applica({ ...CONFIG_DEFAULT, ...cfg }, true),
-      // Server irraggiungibile: resta l'ultimo velo valido già applicato.
+      // Server irraggiungibile: resta l’ultimo velo valido già applicato.
       error: () => {}
     });
   }

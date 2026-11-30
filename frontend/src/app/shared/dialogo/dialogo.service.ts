@@ -55,7 +55,7 @@ interface StatoDialogo extends RichiestaConferma {
   soloAvviso: boolean;
   /** Funzione da richiamare con la risposta dell'utente. */
   rispondi: (esito: boolean) => void;
-  /** Testo scritto nel campo, se c'è. */
+  /** Testo scritto nel campo, se c’è. */
   testo?: string;
 }
 
@@ -66,7 +66,7 @@ export class DialogoService {
 
   /**
    * Chiede una conferma e attende la risposta.
-   * @returns true se l'utente ha confermato, false se ha annullato o chiuso.
+   * @returns true se l’utente ha confermato, false se ha annullato o chiuso.
    */
   conferma(richiesta: RichiestaConferma): Promise<boolean> {
     return new Promise<boolean>((resolve) => {
@@ -82,7 +82,7 @@ export class DialogoService {
 
   /**
    * Chiede un testo (es. una nota) e attende la risposta.
-   * @returns il testo scritto, oppure null se l'utente ha annullato.
+   * @returns il testo scritto, oppure null se l’utente ha annullato.
    */
   chiedi(richiesta: RichiestaConferma & { campo: NonNullable<RichiestaConferma['campo']> }): Promise<string | null> {
     return new Promise<string | null>((resolve) => {
@@ -98,7 +98,7 @@ export class DialogoService {
     });
   }
 
-  /** Aggiorna il testo del campo mentre l'utente scrive. */
+  /** Aggiorna il testo del campo mentre l’utente scrive. */
   scrivi(testo: string): void {
     const s = this.stato();
     if (s) this.stato.set({ ...s, testo });

@@ -43,13 +43,13 @@ import { VetrinaService } from '../../services/vetrina.service';
               <a routerLink="/news">Notizie</a><span aria-hidden="true">/</span>
               <span aria-current="page">{{ etichetta(n.pilastro) }}</span>
             </nav>
+            <h1>{{ n.titolo }}</h1>
+            <p class="sottotitolo">{{ n.sommario }}</p>
             <p class="meta">
               <span class="badge">{{ etichetta(n.pilastro) }}</span>
               @if (n.dataPubblicazione) { <time [attr.datetime]="n.dataPubblicazione">{{ n.dataPubblicazione | date:'d MMMM y' }}</time> }
               <span>{{ minutiLettura() }} min di lettura</span>
             </p>
-            <h1>{{ n.titolo }}</h1>
-            <p class="sottotitolo">{{ n.sommario }}</p>
           </div>
         </header>
 
@@ -78,8 +78,8 @@ import { VetrinaService } from '../../services/vetrina.service';
             <div class="correlati-griglia">
               @for (a of altre(); track a.id) {
                 <article class="correlato">
-                  <p class="correlato-meta"><span class="badge">{{ etichetta(a.pilastro) }}</span>{{ a.dataPubblicazione | date:'d MMMM y' }}</p>
                   <h3><a [routerLink]="['/news', a.id]">{{ a.titolo }}</a></h3>
+                  <p class="correlato-meta"><span class="badge">{{ etichetta(a.pilastro) }}</span>{{ a.dataPubblicazione | date:'d MMMM y' }}</p>
                   <p>{{ a.sommario }}</p>
                 </article>
               }
@@ -121,7 +121,7 @@ export class NewsDettaglioComponent implements OnInit {
   readonly caricamento = signal(true);
   readonly copiato = signal(false);
 
-  /** Il corpo dell'articolo; se manca, il sommario fa da testo. */
+  /** Il corpo dell’articolo; se manca, il sommario fa da testo. */
   readonly corpo = computed(() => {
     const n = this.news();
     if (!n) return '';
@@ -153,7 +153,7 @@ export class NewsDettaglioComponent implements OnInit {
       this.news.set(n);
       this.caricamento.set(false);
       if (n) {
-        this.titolo.setTitle(`${n.titolo} — FIDC`);
+        this.titolo.setTitle(`${n.titolo} | FIDC`);
         this.meta.updateTag({ name: 'description', content: n.sommario });
         this.meta.updateTag({ property: 'og:title', content: n.titolo });
         this.meta.updateTag({ property: 'og:description', content: n.sommario });

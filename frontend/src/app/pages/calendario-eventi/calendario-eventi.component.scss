@@ -20,7 +20,7 @@
   display: inline-flex; flex-wrap: wrap; max-width: 100%; padding: 3px; gap: 2px;
   border: 1px solid var(--line); border-radius: calc(var(--radius) + 3px); background: var(--surface);
   button {
-    min-height: 40px; padding: 6px 14px;
+    min-height: 44px; padding: 6px 14px;
     background: transparent; color: var(--text-soft); border: 0; border-radius: var(--radius);
     font: inherit; font-size: .95rem; font-weight: 500; cursor: pointer;
     &:hover { color: var(--text); }
@@ -81,7 +81,8 @@ button.giorno {
 
 // ---- Elenco ------------------------------------------------------------------------------
 .elenco { display: grid; gap: 12px; align-content: start; }
-.elenco-titolo { font-size: clamp(1.4rem, 1.1rem + .8vw, 1.8rem); margin-bottom: 6px; }
+.elenco-titolo { font-size: clamp(1.4rem, 1.1rem + .8vw, 1.8rem); margin-bottom: 2px; }
+.elenco-conta { margin-bottom: 14px; color: var(--text-soft); }
 .evento-riga {
   position: relative;
   display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 8px 22px; align-items: start;
@@ -91,18 +92,18 @@ button.giorno {
   transition: transform .3s var(--ease-spatial), border-color .25s;
   &:hover { transform: translateX(4px); border-color: var(--line-strong); h3 { text-decoration: underline; text-underline-offset: 4px; } }
   &:focus-within { box-shadow: var(--glow-focus); }
-  &.imminente { border-color: var(--signal); border-left-width: 4px; }
+  &.imminente { border-color: var(--signal); border-width: 1.5px; }
   &.passato { opacity: .72; }
   &.scheletro { min-height: 120px; }
   h3 { font-size: 1.2rem; margin: 6px 0 4px; }
 }
 .er-data {
   display: flex; flex-direction: column; padding-right: 16px; border-right: 1px solid var(--line);
-  .giorno-num { font-family: var(--font-display); font-weight: 600; font-size: 2.4rem; line-height: 1; color: var(--signal); }
+  .giorno-num { font-family: var(--font-display); font-weight: 600; font-size: 2.4rem; line-height: 1; color: var(--signal); font-variant-numeric: tabular-nums; }
   .mese { font-size: .9rem; font-weight: 500; color: var(--card-soft); text-transform: capitalize; }
   .ora { font-size: .85rem; color: var(--card-soft); margin-top: 4px; }
 }
-.er-meta { display: flex; flex-wrap: wrap; gap: 8px; }
+.er-meta { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0; }
 .badge.concluso { border-style: dashed; color: var(--card-soft); }
 .er-sotto { color: var(--card-soft); line-height: 1.5; }
 .er-luogo {

@@ -20,10 +20,9 @@ import { SafeLogoComponent } from '../../shared/safe-logo/safe-logo.component';
   <main id="contenuto" class="tone-dark">
     <div class="container nt">
       <div class="nt-testo">
-        <p class="codice">Errore 404</p>
         <h1>Questa pagina non esiste</h1>
-        <p>L'indirizzo potrebbe essere scritto male, oppure la pagina è stata spostata.
-           Da qui puoi ripartire da ciò che si cerca più spesso.</p>
+        <p>L’indirizzo potrebbe essere scritto male, oppure la pagina è stata spostata
+           (errore 404). Da qui puoi ripartire da ciò che si cerca più spesso.</p>
         <div class="nt-azioni">
           <a class="btn-primary" routerLink="/">Vai alla home</a>
           <a class="btn-outline" routerLink="/" fragment="eventi">Prossimi eventi</a>
@@ -38,7 +37,6 @@ import { SafeLogoComponent } from '../../shared/safe-logo/safe-logo.component';
   styles: [`
     main { min-height: 70vh; background: transparent; }
     .nt { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, .6fr); gap: 40px; align-items: center; padding-block: clamp(56px, 10vw, 120px); }
-    .codice { font-family: var(--font-display); font-weight: 600; color: var(--signal); font-size: 1.1rem; }
     h1 { margin-top: 10px; font-size: clamp(2.2rem, 1.4rem + 3vw, 3.8rem); }
     p { margin-top: 16px; max-width: 52ch; color: var(--text-soft); font-size: 1.1rem; line-height: 1.6; }
     .nt-azioni { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }

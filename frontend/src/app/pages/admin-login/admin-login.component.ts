@@ -36,7 +36,7 @@ type ErroreAccesso = ReturnType<AuthService['classificaErrore']>;
     <div class="cascata">
       <header class="intestazione">
         <h1>Accedi</h1>
-        <p>Usa l'email e la password con cui ti sei registrato.</p>
+        <p>Usa l’email e la password con cui ti sei registrato.</p>
       </header>
 
       <form (ngSubmit)="accedi(f.invalid)" #f="ngForm" novalidate>

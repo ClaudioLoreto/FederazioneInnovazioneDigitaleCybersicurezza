@@ -38,7 +38,7 @@ type RuoloColore = 'coloreSfondo' | 'coloreTesto' | 'colorePrimario' | 'coloreAc
         <h1>Aspetto del sito</h1>
         <p>Scegli il velo grafico del portale pubblico. I testi e i dati restano gli stessi:
            cambiano struttura, colori e movimento. Vedi ogni modifica subito, qui e in tutta
-           l'interfaccia; i visitatori la vedranno quando salvi.</p>
+           l’interfaccia; i visitatori la vedranno quando salvi.</p>
       </div>
       <div class="barra-salva" [class.sporca]="modificato()">
         @if (modificato()) { <span class="nota">Modifiche non salvate</span> }
@@ -78,7 +78,7 @@ type RuoloColore = 'coloreSfondo' | 'coloreTesto' | 'colorePrimario' | 'coloreAc
 
     <!-- ===================== 2. EMBLEMA ===================== -->
     <section class="blocco" aria-labelledby="t-emblema">
-      <h2 id="t-emblema">Emblema dell'hero</h2>
+      <h2 id="t-emblema">Emblema dell’hero</h2>
       <p class="hint">La figura animata accanto allo slogan, in apertura della home.</p>
       <div class="emblemi" role="radiogroup" aria-labelledby="t-emblema">
         @for (e of emblemi; track e.val) {
@@ -220,7 +220,7 @@ export class ImpostazioniTemaComponent implements OnDestroy {
     { val: 'nucleo', label: 'Nucleo di sicurezza', desc: 'Difesa a più livelli.' }
   ];
 
-  /** Configurazione salvata: riferimento per "Annulla" e per l'uscita dalla pagina. */
+  /** Configurazione salvata: riferimento per "Annulla" e per l’uscita dalla pagina. */
   private readonly salvata = signal<TemaConfig>({ ...this.theme.config() });
 
   /** Bozza in modifica, già applicata in anteprima. */
@@ -238,7 +238,7 @@ export class ImpostazioniTemaComponent implements OnDestroy {
   readonly famigliaTitoli = computed(() => this.fonts.find((f) => f.val === this.bozza().abbinamentoFont)?.famiglia ?? '');
 
   ngOnDestroy(): void {
-    // Uscendo senza salvare, l'anteprima non deve restare applicata.
+    // Uscendo senza salvare, l’anteprima non deve restare applicata.
     if (this.modificato()) this.theme.applica(this.salvata(), false);
   }
 
@@ -256,7 +256,7 @@ export class ImpostazioniTemaComponent implements OnDestroy {
     this.aggiorna({ [ruolo]: hex } as Partial<TemaConfig>);
   }
 
-  /** Aggiorna la bozza e la mostra subito su tutta l'interfaccia. */
+  /** Aggiorna la bozza e la mostra subito su tutta l’interfaccia. */
   aggiorna(patch: Partial<TemaConfig>): void {
     const next = { ...this.bozza(), ...patch };
     this.bozza.set(next);

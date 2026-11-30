@@ -74,7 +74,7 @@ export class AuthService {
   /** Vero se la persona ha almeno un permesso da backoffice (non è un semplice Socio). */
   readonly haBackoffice = computed(() => { const a = this.assetto(); return !!a && (a.direzione || a.permessi.length > 0); });
 
-    /** Id numerico dell'utente corrente (dal claim "sub" del JWT), 0 se ignoto. */
+    /** Id numerico dell’utente corrente (dal claim "sub" del JWT), 0 se ignoto. */
   readonly userId = computed(() => this.estraiUserId(this._token()));
 
   /** Esegue il login e persiste token + utente in localStorage. */

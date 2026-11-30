@@ -146,7 +146,7 @@ export class BackgroundCanvasComponent implements AfterViewInit, OnDestroy {
     this.popola();
   }
 
-  /** Crea nodi, pacchetti e colonne in proporzione all'area e al velo. */
+  /** Crea nodi, pacchetti e colonne in proporzione all’area e al velo. */
   private popola(): void {
     const m = this.scena.motion;
     const quanti = Math.round(Math.min(110, (this.w * this.h) / 19000) * (0.6 + m * 0.4));

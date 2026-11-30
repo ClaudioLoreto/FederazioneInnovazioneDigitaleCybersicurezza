@@ -197,6 +197,17 @@ obbligatoria, newsletter facoltativa e spenta. Newsletter: consenso esplicito co
 IBM Plex Serif 600 (titoli, autorevole) + IBM Plex Sans (testo): una sola famiglia.
 Alternative del builder: tutto IBM Plex Sans ("Contemporaneo"), Chakra Petch ("Tecnico").
 
+**Rifinitura Hallmark (30/11/2026)** — regole aggiunte, dettagli in `DESIGN.md`:
+- Bordo dei campi = testo del tono al 64% (3:1 su ogni fascia). Anello di fuoco con `outline`,
+  immediato, mai fatto col bordo e mai in transizione.
+- Un solo effetto al passaggio del mouse; nessun effetto sulle card che non sono collegamenti.
+- Niente strisce laterali spesse sulle card: la card in evidenza ha il bordo intero di segnale.
+- Comandi del sito pubblico alti almeno 44px (`.btn-sm` scende a 38px solo dentro `.app-ui`).
+- Niente etichette sopra i titoli: ambito, stato e data vanno nella riga sotto il titolo.
+  Niente trattini lunghi né puntini come separatori nei testi; apostrofo tipografico (’).
+- Il marchio non scende sotto i 190px di larghezza: il nome resta a 12px reali.
+- Le rivelazioni nascondono solo sotto `html.js` (aggiunta in `main.ts`).
+
 **Persone nelle illustrazioni**: abiti formali e curati (giacca, cravatta, colletto,
 polsini, orologio, orecchini, pieghe stirate). Il dettaglio sta negli abiti, mai nel viso.
 

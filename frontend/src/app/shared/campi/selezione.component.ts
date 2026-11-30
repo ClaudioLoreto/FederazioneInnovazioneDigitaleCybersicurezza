@@ -3,9 +3,9 @@
 //  Tendina di selezione dell'interfaccia FIDC.
 //
 //  PERCHÉ NON USARE <select>
-//  L'elenco che si apre da un <select> è disegnato dal sistema operativo, non
+//  L’elenco che si apre da un <select> è disegnato dal sistema operativo, non
 //  dalla pagina: fondo bianco, evidenziazione blu, angoli arrotondati. Nessun
-//  foglio di stile può cambiarlo. In un'interfaccia curata stona subito.
+//  foglio di stile può cambiarlo. In un’interfaccia curata stona subito.
 //
 //  Questo componente ricostruisce la tendina con elementi normali, quindi si
 //  può disegnare, MA si comporta come quella di sistema: frecce per scorrere,
@@ -25,11 +25,11 @@ import {
 import { NgFor, NgIf } from '@angular/common';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 
-/** Una voce dell'elenco. */
+/** Una voce dell’elenco. */
 export interface OpzioneSelezione {
   /** Valore salvato nel modulo. */
   valore: string;
-  /** Testo mostrato all'utente. */
+  /** Testo mostrato all’utente. */
   etichetta: string;
 }
 
@@ -83,11 +83,11 @@ export interface OpzioneSelezione {
       font: inherit; font-size: .94rem; text-align: left; cursor: pointer;
       color: var(--text);
       background: var(--surface-strong);
-      border: 1px solid var(--surface-border);
+      border: 1px solid color-mix(in srgb, var(--text) 64%, transparent);
       border-radius: var(--radius);
-      transition: border-color .24s, box-shadow .24s;
+      transition: border-color .2s;
     }
-    .testa:hover:not(:disabled) { border-color: var(--line-strong); }
+    .testa:hover:not(:disabled) { border-color: var(--text); }
     .testa:focus-visible { outline: none; box-shadow: var(--glow-focus); border-color: var(--accent); }
     .aperta .testa { border-color: var(--accent); }
     .disabilitata .testa { opacity: .55; cursor: not-allowed; }
@@ -108,7 +108,7 @@ export interface OpzioneSelezione {
       position: absolute; z-index: 40; left: 0; right: 0; top: calc(100% + 6px);
       margin: 0; padding: 4px; list-style: none;
       max-height: 260px; overflow-y: auto;
-      /* Fondo pieno: l'elenco si sovrappone al contenuto e con il vetro
+      /* Fondo pieno: l’elenco si sovrappone al contenuto e con il vetro
          trasparente le voci risulterebbero illeggibili. */
       background: var(--canvas-bg);
       border: 1px solid var(--accent);

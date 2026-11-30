@@ -31,7 +31,7 @@ interface EventoForm {
   luogo: string;
   postiTotali: number;
   pubblicato: boolean;
-  /** Stato e responsabile dell'evento aperto (null per un evento nuovo). */
+  /** Stato e responsabile dell’evento aperto (null per un evento nuovo). */
   stato: StatoContenuto | null;
   autore: number | null;
   notaRevisione: string | null;
@@ -45,8 +45,8 @@ const VUOTO: EventoForm = {
 };
 
 /**
- * Tabella eventi + pannello di creazione/modifica. Rispetta l'RBAC perché ogni
- * elemento mostrato è, per costruzione, modificabile dall'utente corrente.
+ * Tabella eventi + pannello di creazione/modifica. Rispetta l’RBAC perché ogni
+ * elemento mostrato è, per costruzione, modificabile dall’utente corrente.
  */
 @Component({
   selector: 'fidc-eventi-admin',
@@ -79,7 +79,7 @@ const VUOTO: EventoForm = {
         <p>{{ f.notaRevisione }}</p>
       </div>
       <p class="flusso-info" *ngIf="!f.id && !flusso.pubblicaDaSe">
-        Quando lo invii, l'evento passa a chi lo revisiona: sarà pubblicato dopo l'approvazione.
+        Quando lo invii, l’evento passa a chi lo revisiona: sarà pubblicato dopo l’approvazione.
       </p>
       <form (ngSubmit)="salva(statoPrincipale(f))" #fr="ngForm">
         <div class="grid">
@@ -117,7 +117,7 @@ const VUOTO: EventoForm = {
         <div class="actions">
           <button type="button" class="ghost" (click)="annulla()">Annulla</button>
           <ng-container *ngIf="revisioneInCorso(f); else azioniAutore">
-            <button type="button" class="ghost" [disabled]="salvataggio()" (click)="rimandaDalModulo(f)">Rimanda all'autore</button>
+            <button type="button" class="ghost" [disabled]="salvataggio()" (click)="rimandaDalModulo(f)">Rimanda all’autore</button>
             <button type="submit" class="primary" [disabled]="salvataggio() || fr.invalid">
               {{ salvataggio() ? 'Salvataggio…' : 'Approva e pubblica' }}
             </button>
@@ -138,14 +138,14 @@ const VUOTO: EventoForm = {
       <div class="iscritti-testa">
         <div>
           <h2 id="t-iscritti">Iscritti a “{{ ev.titolo }}”</h2>
-          <p class="scope">{{ ev.dataInizio | date:'d MMMM y, HH:mm' }} · {{ ev.luogo }}</p>
+          <p class="scope">{{ ev.dataInizio | date:'d MMMM y, HH:mm' }}, {{ ev.luogo }}</p>
         </div>
         <button type="button" class="ghost" (click)="iscrittiDi.set(null)">Chiudi</button>
       </div>
 
       <div class="riempimento" *ngIf="!caricoIscritti()">
         <div class="riempimento-barra" aria-hidden="true">
-          <span [style.width.%]="percentuale(partecipanti().length, ev.postiTotali)"></span>
+          <span [style.transform]="'scaleX(' + percentuale(partecipanti().length, ev.postiTotali) / 100 + ')'"></span>
         </div>
         <p><strong>{{ partecipanti().length }}</strong> iscritti su {{ ev.postiTotali }} posti
           <span *ngIf="ev.postiTotali > partecipanti().length"> · ne restano {{ ev.postiTotali - partecipanti().length }}</span>
@@ -258,7 +258,7 @@ export class EventiAdminComponent implements OnInit {
   readonly cerca = signal('');
   readonly stato = signal<'tutti' | 'approvare' | 'lavorazione' | 'pubblicati'>('tutti');
 
-  /** L'evento visto dal flusso di revisione. */
+  /** L’evento visto dal flusso di revisione. */
   c(e: Evento) { return { pubblicato: e.pubblicato, stato: e.stato, autore: e.relatoreId }; }
 
   private passa(e: Evento, filtro: string): boolean {
@@ -326,7 +326,7 @@ export class EventiAdminComponent implements OnInit {
 
   percentuale(n: number, tot: number): number { return tot > 0 ? Math.min(100, Math.round((n / tot) * 100)) : 0; }
 
-  /** Scarica l'elenco iscritti in CSV (separatore ";" per Excel in italiano). */
+  /** Scarica l’elenco iscritti in CSV (separatore ";" per Excel in italiano). */
   esportaCsv(e: Evento): void {
     const cella = (v: string) => `"${v.replace(/"/g, '""')}"`;
     const righe = [['Nome', 'Email', 'Iscritto il'].map(cella).join(';'),
@@ -369,7 +369,7 @@ export class EventiAdminComponent implements OnInit {
     return !!f.id && f.autore !== null && this.flusso.puoRevisionare({ stato: f.stato ?? undefined, autore: f.autore });
   }
 
-  /** Stato che assume l'evento premendo il bottone principale. */
+  /** Stato che assume l’evento premendo il bottone principale. */
   statoPrincipale(f: EventoForm): StatoContenuto {
     return this.flusso.statoAlSalvataggio(f.id && f.autore !== null ? { stato: f.stato ?? undefined, autore: f.autore } : null);
   }
@@ -383,7 +383,7 @@ export class EventiAdminComponent implements OnInit {
   /** Chiude il form senza salvare. */
   annulla(): void { this.form.set(null); this.errore.set(null); }
 
-  /** Crea o aggiorna l'evento con lo stato scelto dal bottone premuto. */
+  /** Crea o aggiorna l’evento con lo stato scelto dal bottone premuto. */
   salva(stato: StatoContenuto): void {
     const f = this.form();
     if (!f || this.salvataggio()) return;
@@ -429,40 +429,40 @@ export class EventiAdminComponent implements OnInit {
         this.eventi.set(this.eventi().map((x) => x.id === e.id ? { ...x, stato: 'Pubblicato', pubblicato: true, notaRevisione: null } : x));
         this.avvisi.conferma('Evento approvato', e.titolo);
       },
-      error: () => this.dialogo.avvisa('Approvazione non riuscita', "L'evento è ancora in revisione. Riprova tra qualche istante.")
+      error: () => this.dialogo.avvisa('Approvazione non riuscita', "L’evento è ancora in revisione. Riprova tra qualche istante.")
     });
   }
 
-  /** Rimanda un evento all'autore con una nota obbligatoria. */
+  /** Rimanda un evento all’autore con una nota obbligatoria. */
   async rimanda(e: Evento): Promise<void> {
     const nota = await this.dialogo.chiedi({
-      titolo: "Rimandare l'evento all'autore?",
-      messaggio: `"${e.titolo}" torna all'autore con la tua nota e non sarà pubblicato finché non lo rimanda in revisione.`,
+      titolo: "Rimandare l’evento all’autore?",
+      messaggio: `"${e.titolo}" torna all’autore con la tua nota e non sarà pubblicato finché non lo rimanda in revisione.`,
       azione: 'Rimanda',
-      campo: { etichetta: "Nota per l'autore", segnaposto: 'Che cosa va corretto o completato?', obbligatorio: true }
+      campo: { etichetta: "Nota per l’autore", segnaposto: 'Che cosa va corretto o completato?', obbligatorio: true }
     });
     if (nota === null) return;
     this.api.rimanda('eventi', e.id, nota).subscribe({
       next: () => {
         this.eventi.set(this.eventi().map((x) => x.id === e.id ? { ...x, stato: 'DaRivedere', pubblicato: false, notaRevisione: nota } : x));
         if (this.form()?.id === e.id) this.form.set(null);
-        this.avvisi.conferma("Evento rimandato all'autore", e.titolo);
+        this.avvisi.conferma("Evento rimandato all’autore", e.titolo);
       },
-      error: () => this.dialogo.avvisa('Invio della nota non riuscito', "L'evento è ancora in revisione. Riprova tra qualche istante.")
+      error: () => this.dialogo.avvisa('Invio della nota non riuscito', "L’evento è ancora in revisione. Riprova tra qualche istante.")
     });
   }
 
-  /** "Rimanda all'autore" dal modulo di revisione. */
+  /** "Rimanda all’autore" dal modulo di revisione. */
   rimandaDalModulo(f: EventoForm): void {
     const e = this.eventi().find((x) => x.id === f.id);
     if (e) this.rimanda(e);
   }
 
-  /** Elimina l'evento, previa conferma esplicita. */
+  /** Elimina l’evento, previa conferma esplicita. */
   async elimina(e: Evento): Promise<void> {
     const ok = await this.dialogo.conferma({
       titolo: 'Eliminare questo evento?',
-      messaggio: `"${e.titolo}" sarà rimosso dal sito insieme alle iscrizioni raccolte. L'operazione non è reversibile.`,
+      messaggio: `"${e.titolo}" sarà rimosso dal sito insieme alle iscrizioni raccolte. L’operazione non è reversibile.`,
       azione: 'Elimina',
       distruttiva: true
     });
@@ -472,7 +472,7 @@ export class EventiAdminComponent implements OnInit {
       next: () => { this.eventi.set(this.eventi().filter((x) => x.id !== e.id)); this.avvisi.conferma('Evento eliminato', e.titolo); },
       error: () => this.dialogo.avvisa(
         'Eliminazione non riuscita',
-        "L'evento è ancora al suo posto. Riprova tra qualche istante."
+        "L’evento è ancora al suo posto. Riprova tra qualche istante."
       )
     });
   }

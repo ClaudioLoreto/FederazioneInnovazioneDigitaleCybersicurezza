@@ -32,12 +32,12 @@ const PUNTI = ['Il collegamento vale una volta sola', 'Scade dopo poco tempo', '
           <h1>Controlla la tua email</h1>
           <p>Se {{ email }} corrisponde a un account, tra poco riceverai un messaggio con il collegamento
              per scegliere una nuova password. Controlla anche la posta indesiderata.</p>
-          <a class="btn-primary" routerLink="/login">Torna all'accesso</a>
+          <a class="btn-primary" routerLink="/login">Torna all’accesso</a>
         </div>
       } @else {
         <header class="intestazione">
           <h1>Hai dimenticato la password?</h1>
-          <p>Scrivi l'email con cui ti sei registrato.</p>
+          <p>Scrivi l’email con cui ti sei registrato.</p>
         </header>
         <form (ngSubmit)="invia(f.invalid)" #f="ngForm" novalidate>
           <div class="campo" [class.errato]="emailM.invalid && (emailM.touched || provato())">
@@ -81,7 +81,7 @@ export class PasswordDimenticataComponent {
       error: (err: unknown) => {
         this.caricamento.set(false);
         // Qualunque risposta del server diversa da "irraggiungibile" vale come inviata:
-        // non diciamo se l'indirizzo esiste.
+        // non diciamo se l’indirizzo esiste.
         const s = err instanceof HttpErrorResponse ? err.status : 0;
         if (s === 0 || s >= 500 || s === 404) this.errore.set('Il servizio non risponde. Riprova tra qualche minuto.');
         else this.inviata.set(true);
@@ -102,7 +102,7 @@ export class PasswordDimenticataComponent {
       @if (!token()) {
         <div class="esito" role="alert">
           <h1>Collegamento non valido</h1>
-          <p>Il collegamento è incompleto. Aprilo di nuovo dall'email oppure chiedine uno nuovo.</p>
+          <p>Il collegamento è incompleto. Aprilo di nuovo dall’email oppure chiedine uno nuovo.</p>
           <a class="btn-primary" routerLink="/password-dimenticata">Chiedi un nuovo collegamento</a>
         </div>
       } @else {

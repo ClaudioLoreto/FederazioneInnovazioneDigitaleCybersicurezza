@@ -9,7 +9,8 @@
 //     pubblico si presenta con il proprio nome: chi arriva sul sito per la
 //     prima volta non sa cosa significhi quella sigla. Ora il nome è
 //     dimensionato per restare leggibile anche nel menu laterale, dove il
-//     marchio è largo circa 200 pixel.
+//     marchio è largo circa 200 pixel: la seconda e la terza riga fanno 12px
+//     reali a 190px di larghezza. Per questo il marchio non scende sotto 190px.
 //
 //  2. IL SIMBOLO SI LEGGE IN UNA FRASE, SENZA LETTERE. Il nome dell'ente
 //     potrebbe cambiare, quindi niente iniziali. È uno SCUDO SFACCETTATO, come
@@ -69,10 +70,10 @@ import { ContenutiService } from '../../services/contenuti.service';
       <!-- Tre righe invece di una: alla larghezza a cui il marchio viene usato
            davvero, una riga sola costringerebbe a caratteri illeggibili. -->
       <g class="nome" *ngIf="!soloSimbolo" transform="translate(212, 0)">
-        <text class="riga-1" x="0" y="72">{{ righe()[0] }}</text>
+        <text class="riga-1" x="0" y="66">{{ righe()[0] }}</text>
         <text class="riga-2" x="0" y="112">{{ righe()[1] }}</text>
-        <text class="riga-2" x="0" y="148">{{ righe()[2] }}</text>
-        <line class="filo" x1="0" y1="164" x2="300" y2="164" stroke-width="2"/>
+        <text class="riga-2" x="0" y="154">{{ righe()[2] }}</text>
+        <line class="filo" x1="0" y1="172" x2="300" y2="172" stroke-width="2"/>
       </g>
     </svg>
   `,
@@ -94,13 +95,15 @@ import { ContenutiService } from '../../services/contenuti.service';
     /* Nome: "Federazione" nel carattere dei titoli, il resto in quello del testo. */
     .riga-1 {
       font-family: var(--font-display);
-      font-weight: 600; font-size: 50px; letter-spacing: -.005em;
+      font-weight: 600; font-size: 54px; letter-spacing: -.005em;
       fill: var(--text);
     }
     .riga-2 {
       font-family: var(--font-body);
-      font-weight: 500; font-size: 31px; letter-spacing: .005em;
-      fill: var(--text); opacity: .88;
+      /* 38 unità: a 190px di larghezza fanno 12px reali, la soglia di lettura.
+         Con 31 unità il nome in testata scendeva a 9px (7px sul telefono). */
+      font-weight: 500; font-size: 38px; letter-spacing: 0;
+      fill: var(--text); opacity: .9;
     }
   `]
 })

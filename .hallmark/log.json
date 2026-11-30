@@ -1,0 +1,27 @@
+[
+ {
+  "mode": "redesign",
+  "depth": "polish",
+  "scope": "site",
+  "genre": "editorial",
+  "theme": "custom (locked in DESIGN.md)",
+  "hero": "Settled",
+  "nav": "edge-aligned, the mark, eight anchors and two actions",
+  "footer": "a mast, the mark over contacts and links",
+  "imagery": "drawn illustrations and emblems (locked)",
+  "photos": 0,
+  "waived": [
+   "80",
+   "38iii",
+   "9",
+   "3",
+   "85",
+   "39b"
+  ],
+  "signature": "the digital safe beside the one-line slogan",
+  "prompt": "site of an institutional federation for digital innovation and cybersecurity: join, follow events and news",
+  "date": "2026-11-30",
+  "routes": 25,
+  "veils": 3
+ }
+]

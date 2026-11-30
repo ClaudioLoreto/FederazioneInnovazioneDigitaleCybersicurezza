@@ -3,7 +3,7 @@
     <div>
       <h1>Contenuti del sito</h1>
       <p class="scope">Testi, annunci, numeri e recapiti del sito pubblico. Diventano visibili dopo il salvataggio;
-         prima puoi guardarli con l'anteprima.</p>
+         prima puoi guardarli con l’anteprima.</p>
     </div>
     <button type="button" class="ghost" (click)="anteprima()">Anteprima</button>
   </header>
@@ -38,7 +38,7 @@
           <label><span>Riga 3</span>
             <input [(ngModel)]="b.identita.righeMarchio[2]" maxlength="28" />
           </label>
-          <label><span>Simbolo alternativo (indirizzo di un'immagine, facoltativo)</span>
+          <label><span>Simbolo alternativo (indirizzo di un’immagine, facoltativo)</span>
             <input [(ngModel)]="b.identita.simbolo" placeholder="Vuoto: scudo sfaccettato della Federazione" />
           </label>
           <label class="full"><span>Descrizione in una frase</span>
@@ -74,13 +74,13 @@
 
         <fieldset class="gruppo">
           <legend>Annuncio</legend>
-          <p class="aiuto">La fascia sotto l'apertura mostra, in quest'ordine: l'annuncio, se attivo; altrimenti
-             un evento che comincia entro una settimana; altrimenti l'ultima news.</p>
+          <p class="aiuto">La fascia sotto l’apertura mostra, in quest’ordine: l’annuncio, se attivo; altrimenti
+             un evento che comincia entro una settimana; altrimenti l’ultima news.</p>
           <div class="grid">
-            <label class="check full"><span>Mostra l'annuncio</span>
+            <label class="check full"><span>Mostra l’annuncio</span>
               <input type="checkbox" [(ngModel)]="b.annuncio.attivo" />
             </label>
-            <label class="full"><span>Testo dell'annuncio</span>
+            <label class="full"><span>Testo dell’annuncio</span>
               <input [(ngModel)]="b.annuncio.testo" maxlength="140" placeholder="Es. Aperte le candidature per l'Academy 2027" />
             </label>
             <label><span>Collegamento (facoltativo)</span>
@@ -89,7 +89,7 @@
             <label><span>Testo del collegamento</span>
               <input [(ngModel)]="b.annuncio.etichettaCollegamento" maxlength="24" placeholder="Leggi" />
             </label>
-            <label><span>Togli l'annuncio dopo il (facoltativo)</span>
+            <label><span>Togli l’annuncio dopo il (facoltativo)</span>
               <input type="date" [(ngModel)]="b.annuncio.scadenza" />
             </label>
           </div>
@@ -108,7 +108,7 @@
         <ul class="regole">
           <li>Un evento che comincia <strong>entro 14 giorni</strong> mostra da solo “Oggi”, “Domani” o “Tra N giorni”.</li>
           <li>Un evento che comincia <strong>entro 7 giorni</strong> diventa una scheda in evidenza, con il bottone per iscriversi, e
-              compare nella fascia sotto l'apertura se non c'è un annuncio.</li>
+              compare nella fascia sotto l’apertura se non c’è un annuncio.</li>
           <li>Gli eventi passati spariscono da soli dalla home.</li>
         </ul>
       }

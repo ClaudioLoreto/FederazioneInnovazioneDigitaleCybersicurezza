@@ -63,7 +63,6 @@ export class LandingComponent implements OnInit, AfterViewInit, OnDestroy {
   private readonly injector = inject(Injector);
 
   @ViewChild('slogan', { static: true }) private sloganRef!: ElementRef<HTMLElement>;
-  @ViewChild('orologio', { static: true }) private orologioRef!: ElementRef<HTMLElement>;
 
   // --- contenuto ---------------------------------------------------------------
   private readonly servizioContenuti = inject(ContenutiService);
@@ -92,7 +91,7 @@ export class LandingComponent implements OnInit, AfterViewInit, OnDestroy {
   readonly righeSlogan = computed(() => this.hero().slogan.map((r) => r.trim()).filter(Boolean));
   readonly sloganIntero = computed(() => this.righeSlogan().join(' '));
 
-  /** Tacche della ghiera strumentale attorno all'emblema (ogni 10°). */
+  /** Tacche della ghiera strumentale attorno all’emblema (ogni 10°). */
   readonly tacche = Array.from({ length: 36 }, (_, i) => i * 10);
 
   // --- stato -------------------------------------------------------------------
@@ -105,8 +104,8 @@ export class LandingComponent implements OnInit, AfterViewInit, OnDestroy {
   readonly caricamento = computed(() => this.vetrina.eventi() === null || this.vetrina.news() === null);
 
   /**
-   * Fascia sotto l'apertura: annuncio attivo e non scaduto, altrimenti un
-   * evento entro una settimana, altrimenti l'ultima news. Nulla se non c'è niente.
+   * Fascia sotto l’apertura: annuncio attivo e non scaduto, altrimenti un
+   * evento entro una settimana, altrimenti l’ultima news. Nulla se non c’è niente.
    */
   readonly fascia = computed(() => {
     const a = this.c().annuncio;
@@ -155,7 +154,6 @@ export class LandingComponent implements OnInit, AfterViewInit, OnDestroy {
   readonly nlEmailInviata = signal('');
 
   private spia?: IntersectionObserver;
-  private timerOra?: ReturnType<typeof setInterval>;
   private rafSlogan = 0;
 
   ngOnInit(): void {
@@ -168,19 +166,14 @@ export class LandingComponent implements OnInit, AfterViewInit, OnDestroy {
 
     this.zone.runOutsideAngular(() => {
       if (!riduci) this.decrittaSlogan();
-      // Orologio della barra di stato (visibile solo nel velo 2). Scrive nel DOM
-      // direttamente: aggiornare lo stato di Angular ogni secondo ridisegnerebbe
-      // tutta la pagina per cambiare sei cifre.
-      const tic = () => { this.orologioRef.nativeElement.textContent = this.oraRoma(); };
-      tic();
-      this.timerOra = setInterval(tic, 1000);
     });
 
     // Evidenzia nel menu la sezione che si sta leggendo.
     this.spia = new IntersectionObserver((voci) => {
       const visibile = voci.filter((v) => v.isIntersecting)
         .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-      if (visibile) this.sezioneAttiva.set(visibile.target.id);
+      // Tornando sull’apertura nessuna voce resta accesa.
+      if (visibile) this.sezioneAttiva.set(visibile.target.id === 'inizio' ? null : visibile.target.id);
     }, { rootMargin: '-35% 0px -55% 0px', threshold: [0, .25, .5] });
     // Le sezioni facoltative compaiono quando arrivano i dati: a ogni cambio si
     // ricomincia a osservare quelle presenti, dopo che sono state disegnate.
@@ -188,22 +181,21 @@ export class LandingComponent implements OnInit, AfterViewInit, OnDestroy {
       this.sezioni(); this.caricamento();
       afterNextRender(() => {
         this.spia?.disconnect();
-        for (const id of SEZIONI) {
+        for (const id of ['inizio', ...SEZIONI]) {
           const el = document.getElementById(id);
           if (el) this.spia?.observe(el);
         }
       }, { injector: this.injector });
     }, { injector: this.injector });
 
-    // Arrivando da una pagina interna con un'ancora (/#eventi), si scorre lì.
-    // Il ritardo lascia ai contenuti dell'API il tempo di occupare il loro spazio.
+    // Arrivando da una pagina interna con un’ancora (/#eventi), si scorre lì.
+    // Il ritardo lascia ai contenuti dell’API il tempo di occupare il loro spazio.
     const frammento = this.route.snapshot.fragment;
     if (frammento) setTimeout(() => this.vaiA(frammento), 350);
   }
 
   ngOnDestroy(): void {
     this.spia?.disconnect();
-    clearInterval(this.timerOra);
     cancelAnimationFrame(this.rafSlogan);
   }
 
@@ -243,7 +235,7 @@ export class LandingComponent implements OnInit, AfterViewInit, OnDestroy {
 
   /**
    * Il bottone resta attivo anche a modulo vuoto: un bottone spento non dice
-   * cosa manca. Al clic, se l'indirizzo non va, lo diciamo in chiaro.
+   * cosa manca. Al clic, se l’indirizzo non va, lo diciamo in chiaro.
    */
   iscriviNewsletter(nonValido: boolean | null = false): void {
     const email = this.nlEmail.trim();
@@ -284,7 +276,7 @@ export class LandingComponent implements OnInit, AfterViewInit, OnDestroy {
 
   /**
    * Lo slogan parte cifrato e si rivela da sinistra a destra in circa 1,2 s.
-   * Il testo vero è sempre nell'aria-label dell'h1: i lettori di schermo non
+   * Il testo vero è sempre nell’aria-label dell’h1: i lettori di schermo non
    * sentono mai i caratteri casuali.
    */
   private decrittaSlogan(): void {
@@ -317,9 +309,5 @@ export class LandingComponent implements OnInit, AfterViewInit, OnDestroy {
       }
     };
     this.rafSlogan = requestAnimationFrame(passo);
-  }
-
-  private oraRoma(): string {
-    return new Date().toLocaleTimeString('it-IT', { timeZone: 'Europe/Rome', hour: '2-digit', minute: '2-digit', second: '2-digit' });
   }
 }

@@ -36,7 +36,7 @@
 .me-data { display: flex; flex-direction: column; padding-right: 14px; border-right: 1px solid var(--line);
   .g { font-family: var(--font-display); font-weight: 600; font-size: 2rem; line-height: 1; color: var(--signal); }
   .m { font-size: .85rem; color: var(--card-soft); text-transform: capitalize; } }
-.me-meta { display: flex; flex-wrap: wrap; gap: 8px; }
+.me-meta { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0; }
 .me-luogo { font-size: .92rem; color: var(--card-soft); }
 .vuoto { display: grid; gap: 12px; justify-items: start; padding: 18px; border: 1px dashed var(--line-strong); border-radius: var(--radius); p { color: var(--card-soft); } }
 .passati {

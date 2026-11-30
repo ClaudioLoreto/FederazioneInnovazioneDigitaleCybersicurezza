@@ -43,11 +43,11 @@
   background: var(--surface); color: var(--text);
   border: 1.5px solid var(--line); border-radius: var(--radius);
   font: inherit; cursor: pointer;
-  transition: border-color .2s, transform .25s var(--ease-spatial), box-shadow .25s;
+  transition: border-color .2s;
   strong { margin-top: 8px; font-size: 1.05rem; }
   small { color: var(--text-soft); line-height: 1.45; font-size: .9rem; }
-  &:hover { border-color: var(--line-strong); transform: translateY(-3px); }
-  &:focus-visible { outline: none; box-shadow: var(--glow-focus); }
+  &:hover { border-color: var(--line-strong); }
+  &:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; }  // non va in conflitto con l'ombra di .scelto
   &.scelto { border-color: var(--signal); box-shadow: 0 0 0 1px var(--signal); }
   &.scelto::after {
     content: 'In uso'; position: absolute; top: 10px; right: 10px;
@@ -70,7 +70,7 @@
 }
 .mini[data-velo='1'] {
   background: var(--c-deep-blue);
-  .m-testata { background: var(--c-deep-blue); border-bottom: 1px solid rgba(255, 240, 217, .2); }
+  .m-testata { background: var(--c-deep-blue); border-bottom: 1px solid color-mix(in srgb, var(--c-cream) 20%, transparent); }
   .m-hero b { background: var(--c-cream); }
   .m-hero u { border: 2px solid var(--c-cream); }
   .m-a { background: var(--c-cream); }
@@ -79,24 +79,24 @@
 }
 .mini[data-velo='2'] {
   background: var(--c-deep-blue);
-  background-image: linear-gradient(rgba(255, 207, 149, .18) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 207, 149, .18) 1px, transparent 1px);
+  background-image: linear-gradient(color-mix(in srgb, var(--c-peach) 18%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--c-peach) 18%, transparent) 1px, transparent 1px);
   background-size: 12px 12px;
   gap: 3px; padding: 4px;
   .m-testata { border-bottom: 1px solid var(--c-peach); }
-  .m-hero { outline: 1px solid rgba(255, 207, 149, .5); }
+  .m-hero { outline: 1px solid color-mix(in srgb, var(--c-peach) 50%, transparent); }
   .m-hero b { background: var(--c-cream); }
   .m-hero u { border: 1px solid var(--c-peach); border-radius: 0; }
-  .m-a, .m-b, .m-c { border: 1px solid rgba(255, 207, 149, .4); }
-  .m-b { background: rgba(114, 62, 195, .4); }
+  .m-a, .m-b, .m-c { border: 1px solid color-mix(in srgb, var(--c-peach) 40%, transparent); }
+  .m-b { background: color-mix(in srgb, var(--c-purple) 40%, transparent); }
 }
 .mini[data-velo='3'] {
   background: var(--c-cream); gap: 4px; padding: 4px 6px;
-  .m-testata { background: var(--c-cream); border: 1px solid rgba(51, 61, 109, .2); border-radius: 99px; }
+  .m-testata { background: var(--c-cream); border: 1px solid color-mix(in srgb, var(--c-deep-blue) 20%, transparent); border-radius: 99px; }
   .m-hero b { background: var(--c-deep-blue); }
   .m-hero u { background: var(--c-peach); border-radius: 50%; }
   .m-a { background: var(--c-peach); border-radius: 6px; }
   .m-b { background: var(--c-purple); border-radius: 6px; }
-  .m-c { background: rgba(255, 207, 149, .5); border-radius: 6px; }
+  .m-c { background: color-mix(in srgb, var(--c-peach) 50%, transparent); border-radius: 6px; }
 }
 
 // ---- Interruttore ------------------------------------------------------------------------
@@ -135,10 +135,10 @@
 .sw {
   width: 44px; height: 44px; border-radius: var(--radius);
   border: 2px solid var(--line); cursor: pointer;
-  transition: transform .2s var(--ease-spatial), box-shadow .2s;
-  &:hover:not(:disabled) { transform: scale(1.08); }
+  transition: border-color .2s;
+  &:hover:not(:disabled) { border-color: var(--text); }
   &.on { box-shadow: 0 0 0 2px var(--canvas-bg), 0 0 0 4px var(--signal); }
-  &:focus-visible { outline: none; box-shadow: var(--glow-focus); }
+  &:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; }  // non va in conflitto con l'ombra di .scelto
   &:disabled { cursor: not-allowed; }
 }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }

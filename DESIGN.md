@@ -45,5 +45,22 @@ It summarises the locked rules in `CLAUDE.md` § 3 and § 4-bis (Italian); where
 ## Motion
 - Character: calm. The slogan "decryption" is the only load animation; reveals on entering the viewport; under reduced motion everything ends at once.
 
+## House style (Hallmark waivers, recorded in the stamp at the top of `styles.scss`)
+These are choices of the system, not exceptions to argue on every run:
+- 80: people, emblems and the safe are drawn by the project; photographs only when the owners supply them.
+- 38iii: the second sentence of the slogan in the accent colour, once, in the hero.
+- 9: veil 1 separates sections by a change of band.
+- 3: the four pillars are four equal cards (only a full redesign would vary them).
+- 85: the home closes on the newsletter band (job: join).
+- 39b: the floating-label fields of the sign-in forms stand 58px.
+
+## Rules added by the Hallmark polish (2026-11-30)
+- Field edges: the text colour at 64% (3:1 on every band of the three veils). Focus ring: `outline`, at once, never built from the border and never transitioned.
+- One hover signal per element (the rising fill on buttons, a border step on linked cards); no hover on cards that are not links.
+- No thick side stripe on cards: a highlighted card takes a full 1.5px border in the signal colour.
+- Controls on the public site stand 44px or more; `.btn-sm` drops to 38px only inside the backoffice (`.app-ui`).
+- No label above a title: the category, status and date line goes under the title. No em dashes or middle dots in copy; typographic apostrophes (’).
+- The mark is never narrower than 190px, so its name reads at 12px.
+
 ## Exports
 The project's own SCSS tokens. No `tokens.css` or `base.css` scaffold: a Hallmark run maps its findings onto these tokens.

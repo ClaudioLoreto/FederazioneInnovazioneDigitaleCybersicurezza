@@ -101,15 +101,19 @@ export class CalendarioEventiComponent implements OnInit {
   });
 
   readonly titoloElenco = computed(() => {
-    const n = this.elenco().length;
-    const quanti = n === 1 ? '1 evento' : `${n} eventi`;
-    if (this.cerca().trim()) return `Risultati per “${this.cerca().trim()}” · ${quanti}`;
+    if (this.cerca().trim()) return `Risultati per “${this.cerca().trim()}”`;
     const g = this.giornoScelto();
     if (g) {
       const [y, mm, d] = g.split('-').map(Number);
       return new Date(y, mm - 1, d).toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long' }).replace(/^./, (c) => c.toUpperCase());
     }
-    return this.nomeMese() + ' · ' + quanti;
+    return this.nomeMese();
+  });
+
+  /** Quanti eventi mostra l’elenco: una riga sotto il titolo, non un separatore nel titolo. */
+  readonly contaElenco = computed(() => {
+    const n = this.elenco().length;
+    return n === 1 ? '1 evento' : `${n} eventi`;
   });
 
   readonly nomeMese = computed(() =>

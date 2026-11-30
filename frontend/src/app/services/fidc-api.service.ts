@@ -178,7 +178,7 @@ export class FidcApiService {
     return this.http.post<AuthResponse>(`${this.base}/auth/login`, { email, password });
   }
 
-  /** Conferma l'email tramite email + token monouso. */
+  /** Conferma l’email tramite email + token monouso. */
   confermaEmail(email: string, token: string): Observable<{ messaggio: string }> {
     return this.http.post<{ messaggio: string }>(`${this.base}/auth/conferma-email`, { email, token });
   }
@@ -198,17 +198,17 @@ export class FidcApiService {
     return this.http.get<News>(`${this.base}/news/${id}`);
   }
 
-  /** Iscrive l'utente collegato a un evento (409 se già iscritto). */
+  /** Iscrive l’utente collegato a un evento (409 se già iscritto). */
   iscriviEvento(eventoId: number): Observable<{ messaggio: string }> {
     return this.http.post<{ messaggio: string }>(`${this.base}/iscrizioni/evento/${eventoId}`, {});
   }
 
-  /** Iscritti a un evento (Direzione, o Redazione se l'evento è suo). */
+  /** Iscritti a un evento (Direzione, o Redazione se l’evento è suo). */
   getPartecipanti(eventoId: number): Observable<Partecipante[]> {
     return this.http.get<Partecipante[]>(`${this.base}/iscrizioni/evento/${eventoId}`);
   }
 
-  /** Annulla l'iscrizione dell'utente collegato a un evento. */
+  /** Annulla l’iscrizione dell’utente collegato a un evento. */
   annullaIscrizione(eventoId: number): Observable<void> {
     return this.http.delete<void>(`${this.base}/iscrizioni/evento/${eventoId}`);
   }
@@ -218,14 +218,14 @@ export class FidcApiService {
     return this.http.get<News[]>(`${this.base}/news`);
   }
 
-  // --- Backoffice (richiedono JWT, allegato dall'interceptor) ----------------
+  // --- Backoffice (richiedono JWT, allegato dall’interceptor) ----------------
 
   /** Eventi gestibili: tutti per SuperUser, solo i propri per il Relatore. */
   getEventiGestione(): Observable<Evento[]> {
     return this.http.get<Evento[]>(`${this.base}/eventi/gestione`);
   }
 
-  /** Crea un evento (l'owner è forzato lato server dal token). */
+  /** Crea un evento (l’owner è forzato lato server dal token). */
   creaEvento(body: Partial<Evento>): Observable<Evento> {
     return this.http.post<Evento>(`${this.base}/eventi`, body);
   }
@@ -245,7 +245,7 @@ export class FidcApiService {
     return this.http.get<News[]>(`${this.base}/news/gestione`);
   }
 
-  /** Crea una news (l'autore è forzato lato server dal token). */
+  /** Crea una news (l’autore è forzato lato server dal token). */
   creaNews(body: Partial<News>): Observable<News> {
     return this.http.post<News>(`${this.base}/news`, body);
   }
@@ -285,7 +285,7 @@ export class FidcApiService {
   }
 
   /**
-   * Documenti dell'AREA RISERVATA (biblioteca soci): tutti i documenti,
+   * Documenti dell’AREA RISERVATA (biblioteca soci): tutti i documenti,
    * pubblici e riservati, in sola lettura. Richiede autenticazione.
    */
   getDocumentiRiservati(): Observable<Documento[]> {
@@ -332,7 +332,7 @@ export class FidcApiService {
     return this.http.get<Account>(`${this.base}/account`);
   }
 
-  /** Aggiorna nome e cognome. L'email si cambia solo tramite la segreteria. */
+  /** Aggiorna nome e cognome. L’email si cambia solo tramite la segreteria. */
   aggiornaAccount(dati: { nome: string; cognome: string }): Observable<Account> {
     return this.http.put<Account>(`${this.base}/account`, dati);
   }
@@ -357,7 +357,7 @@ export class FidcApiService {
     return this.http.get<Evento[]>(`${this.base}/iscrizioni/mie`);
   }
 
-  /** Chiede l'email per reimpostare la password. Risponde sempre allo stesso modo. */
+  /** Chiede l’email per reimpostare la password. Risponde sempre allo stesso modo. */
   passwordDimenticata(email: string): Observable<void> {
     return this.http.post<void>(`${this.base}/auth/password-dimenticata`, { email });
   }
@@ -369,7 +369,7 @@ export class FidcApiService {
 
   // --- Flusso di revisione (news · eventi · documenti) ----------------------
 
-  /** L'autore manda il contenuto in revisione. */
+  /** L’autore manda il contenuto in revisione. */
   inviaInRevisione(area: 'news' | 'eventi' | 'documenti', id: number): Observable<void> {
     return this.http.post<void>(`${this.base}/${area}/${id}/revisione`, {});
   }
@@ -379,7 +379,7 @@ export class FidcApiService {
     return this.http.post<void>(`${this.base}/${area}/${id}/approva`, {});
   }
 
-  /** Il revisore rimanda il contenuto all'autore con una nota. */
+  /** Il revisore rimanda il contenuto all’autore con una nota. */
   rimanda(area: 'news' | 'eventi' | 'documenti', id: number, nota: string): Observable<void> {
     return this.http.post<void>(`${this.base}/${area}/${id}/rimanda`, { nota });
   }

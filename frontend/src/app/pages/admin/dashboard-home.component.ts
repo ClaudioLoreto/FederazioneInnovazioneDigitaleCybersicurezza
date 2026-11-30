@@ -61,8 +61,8 @@ import { AuthService } from '../../services/auth.service';
       @if (vedeEventi) {
       <article class="tile principale">
         <h2>Eventi</h2>
-        <p class="numero" [attr.aria-label]="eventi().length + ' eventi'">{{ caricamento() ? '–' : eventi().length }}</p>
-        <div class="barra" aria-hidden="true"><span [style.width.%]="percento(eventiPubblicati(), eventi().length)"></span></div>
+        <p class="numero" [attr.aria-label]="eventi().length + ' eventi'">{{ caricamento() ? '…' : eventi().length }}</p>
+        <div class="barra" aria-hidden="true"><span [style.transform]="'scaleX(' + percento(eventiPubblicati(), eventi().length) / 100 + ')'"></span></div>
         <p class="sub">Pubblicati {{ eventiPubblicati() }} su {{ eventi().length }}</p>
         <a routerLink="/admin/eventi" class="go">Gestisci gli eventi</a>
       </article>
@@ -71,8 +71,8 @@ import { AuthService } from '../../services/auth.service';
       @if (vedeNews) {
       <article class="tile">
         <h2>News</h2>
-        <p class="numero" [attr.aria-label]="news().length + ' news'">{{ caricamento() ? '–' : news().length }}</p>
-        <div class="barra" aria-hidden="true"><span [style.width.%]="percento(newsPubblicate(), news().length)"></span></div>
+        <p class="numero" [attr.aria-label]="news().length + ' news'">{{ caricamento() ? '…' : news().length }}</p>
+        <div class="barra" aria-hidden="true"><span [style.transform]="'scaleX(' + percento(newsPubblicate(), news().length) / 100 + ')'"></span></div>
         <p class="sub">Pubblicate {{ newsPubblicate() }} su {{ news().length }}</p>
         <a routerLink="/admin/news" class="go">Gestisci le news</a>
       </article>
@@ -111,7 +111,7 @@ import { AuthService } from '../../services/auth.service';
     }
     .ruolo { font-family: var(--font-display); font-weight: 700; font-size: 1.8rem; }
     .barra { height: 6px; margin: 8px 0 4px; background: var(--surface-strong); border-radius: 3px; overflow: hidden; }
-    .barra span { display: block; height: 100%; background: var(--signal); border-radius: 3px; transition: width .8s var(--ease-spatial); }
+    .barra span { display: block; height: 100%; background: var(--signal); border-radius: 3px; transform-origin: left center; transition: transform .8s var(--ease-spatial); }
     .sub { color: var(--text-soft); line-height: 1.5; }
     .go {
       margin-top: auto; padding-top: 16px; align-self: flex-start;
@@ -124,7 +124,7 @@ import { AuthService } from '../../services/auth.service';
     .attesa {
       display: flex; align-items: baseline; gap: 12px; flex: 0 1 380px;
       padding: 16px 20px; color: var(--text);
-      background: var(--surface); border: 1px solid var(--signal); border-left-width: 4px;
+      background: var(--surface); border: 1.5px solid var(--signal);
       border-radius: var(--radius);
       transition: background .2s;
       strong { font-family: var(--font-display); font-size: 2rem; line-height: 1; color: var(--signal); font-variant-numeric: tabular-nums; }

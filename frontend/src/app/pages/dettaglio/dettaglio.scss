@@ -90,7 +90,7 @@
   a:focus-visible { outline: none; }
   &:focus-within { box-shadow: var(--glow-focus); }
 }
-.correlato-meta { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; font-size: .88rem; color: var(--card-soft); }
+.correlato-meta { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin-top: 8px; font-size: .88rem; color: var(--card-soft); }
 
 // ---- Stati ---------------------------------------------------------------------------
 .stato-pagina { padding-block: 96px; display: grid; justify-items: start; gap: 16px; }

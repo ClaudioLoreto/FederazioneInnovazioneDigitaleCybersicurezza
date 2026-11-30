@@ -22,8 +22,8 @@ export const PILASTRI: OpzioneSelezione[] = [
 
 /** Chi può scaricare un documento dall'area documenti. */
 export const VISIBILITA_DOCUMENTO: OpzioneSelezione[] = [
-  { valore: 'Pubblico', etichetta: 'Pubblico — visibile a chiunque' },
-  { valore: 'Riservato', etichetta: 'Riservato — solo utenti registrati' }
+  { valore: 'Pubblico', etichetta: 'Pubblico: visibile a chiunque' },
+  { valore: 'Riservato', etichetta: 'Riservato: solo utenti registrati' }
 ];
 
 /** Etichetta leggibile di un pilastro a partire dal valore tecnico. */

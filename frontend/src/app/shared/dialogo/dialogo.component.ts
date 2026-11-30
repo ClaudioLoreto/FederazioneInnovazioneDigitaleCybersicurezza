@@ -117,7 +117,7 @@ import { DialogoService } from './dialogo.service';
       border: 1px solid var(--accent);
     }
     .conferma:hover { filter: brightness(1.06); }
-    /* L'azione irreversibile cambia colore, non forma: si nota senza allarmare. */
+    /* L’azione irreversibile cambia colore, non forma: si nota senza allarmare. */
     .conferma.distruttiva {
       background: var(--accent-2); color: var(--on-accent-2); border-color: var(--accent-2);
     }
@@ -149,13 +149,13 @@ export class DialogoComponent {
 
   private eraAperta = false;
 
-  /** Elemento che aveva il fuoco prima dell'apertura, per restituirglielo. */
+  /** Elemento che aveva il fuoco prima dell’apertura, per restituirglielo. */
   private fuocoPrecedente: HTMLElement | null = null;
 
   constructor() {
     effect(() => {
       const aperta = this.dialogo.stato();
-      // Solo all'apertura e alla chiusura: mentre si scrive nel campo lo stato
+      // Solo all’apertura e alla chiusura: mentre si scrive nel campo lo stato
       // cambia a ogni tasto, e il fuoco non va toccato.
       if (!!aperta === this.eraAperta) return;
       this.eraAperta = !!aperta;

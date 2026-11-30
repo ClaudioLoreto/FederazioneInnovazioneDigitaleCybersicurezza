@@ -24,11 +24,13 @@
 }
 .testata-inner {
   height: 100%;
-  max-width: 1440px; margin-inline: auto;
-  padding-inline: clamp(16px, 3vw, 40px);
+  // Stessa larghezza e stessi margini di .container: il marchio sta in colonna
+  // con i titoli e il testo delle sezioni (prima era 1440 contro 1320).
+  max-width: 1320px; margin-inline: auto;
+  padding-inline: clamp(18px, 4.5vw, 56px);
   display: flex; align-items: center; gap: 24px;
 }
-.marchio { flex: 0 0 auto; width: clamp(150px, 15vw, 196px); display: block; }
+.marchio { flex: 0 0 auto; width: clamp(190px, 15vw, 210px); display: block; }  // sotto 190px il nome scende sotto i 12px
 
 .nav-desktop {
   display: none;
@@ -43,12 +45,13 @@
     transition: color .2s;
     // Sottolineatura che cresce dal centro: indica dove porta il clic.
     &::after {
-      content: ''; position: absolute; left: 50%; right: 50%; bottom: 2px; height: 2px;
+      content: ''; position: absolute; left: 0; right: 0; bottom: 2px; height: 2px;
       background: var(--signal);
-      transition: left .3s var(--ease-spatial), right .3s var(--ease-spatial);
+      transform: scaleX(0);
+      transition: transform .3s var(--ease-spatial);
     }
     &:hover, &.attiva { color: var(--text); }
-    &:hover::after, &.attiva::after { left: 0; right: 0; }
+    &:hover::after, &.attiva::after { transform: scaleX(1); }
   }
 }
 .testata-azioni { margin-left: auto; display: flex; align-items: center; gap: 10px; }

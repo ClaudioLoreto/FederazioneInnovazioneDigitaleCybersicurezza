@@ -35,14 +35,14 @@ import { AuthShellComponent } from '../../shared/auth/auth-shell.component';
         </svg>
         <h1>Controlla la tua email</h1>
         <p>{{ messaggio() }}</p>
-        <p>Dopo aver confermato l'indirizzo potrai accedere all'area riservata.</p>
-        <a class="btn-primary" routerLink="/login">Vai all'accesso</a>
+        <p>Dopo aver confermato l’indirizzo potrai accedere all’area riservata.</p>
+        <a class="btn-primary" routerLink="/login">Vai all’accesso</a>
       </div>
     } @else {
       <div class="cascata">
         <header class="intestazione">
           <h1>Crea il tuo account</h1>
-          <p>Ti chiediamo solo i dati necessari. Riceverai un'email per confermare l'indirizzo.</p>
+          <p>Ti chiediamo solo i dati necessari. Riceverai un’email per confermare l’indirizzo.</p>
         </header>
 
         <form (ngSubmit)="registra(f.invalid)" #f="ngForm" novalidate>
@@ -100,7 +100,7 @@ import { AuthShellComponent } from '../../shared/auth/auth-shell.component';
               <span>Ho letto l'<a routerLink="/privacy" target="_blank">informativa sulla privacy</a>
                 (si apre in una nuova scheda).</span>
             </label>
-            @if (!privacyLetta && inviato()) { <p class="msg-campo">Per creare l'account serve la presa visione dell'informativa.</p> }
+            @if (!privacyLetta && inviato()) { <p class="msg-campo">Per creare l’account serve la presa visione dell’informativa.</p> }
             <label class="consenso">
               <input type="checkbox" name="newsletter" [(ngModel)]="newsletter" />
               <span>Voglio ricevere la newsletter della Federazione. Facoltativo: posso cancellarmi da ogni email.</span>
@@ -116,7 +116,7 @@ import { AuthShellComponent } from '../../shared/auth/auth-shell.component';
           }
 
           <button type="submit" class="btn-primary invia" [disabled]="caricamento()">
-            @if (caricamento()) { <span class="spinner" aria-hidden="true"></span> Creazione dell'account }
+            @if (caricamento()) { <span class="spinner" aria-hidden="true"></span> Creazione dell’account }
             @else { Crea account }
           </button>
         </form>
@@ -131,7 +131,7 @@ export class RegistrazioneComponent {
   private readonly api = inject(FidcApiService);
 
   model: RegisterRequest = { nome: '', cognome: '', email: '', password: '' };
-  /** Presa visione dell'informativa: obbligatoria. */
+  /** Presa visione dell’informativa: obbligatoria. */
   privacyLetta = false;
   /** Consenso alla newsletter: facoltativo e spento in partenza. */
   newsletter = false;

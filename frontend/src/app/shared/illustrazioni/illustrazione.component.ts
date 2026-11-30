@@ -12,7 +12,7 @@
 //
 //  COME È FATTA (versione 2, novembre 2026)
 //  La prima versione accostava cerchi e rettangoli e sembrava fatta da un
-//  robot. Ora c'è un manichino unico (figura.ts) con proporzioni umane, arti
+//  robot. Ora c’è un manichino unico (figura.ts) con proporzioni umane, arti
 //  rastremati, mani, capelli, abiti e pose; le scene (scene.ts) lo mettono in
 //  posa dentro un ambiente. Aggiungere una scena = scrivere una funzione.
 //

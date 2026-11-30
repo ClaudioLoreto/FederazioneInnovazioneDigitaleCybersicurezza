@@ -25,7 +25,7 @@ const sedia = (x: number, y: number, dir = 1) => `<g class="sedia" transform="tr
 /**
  * Portatile visto di lato. x è il bordo vicino a chi scrive: la tastiera si
  * allunga in avanti e la CERNIERA sta in fondo, lontano dalla persona, con lo
- * schermo inclinato all'indietro e il display (filo chiaro) rivolto a lei.
+ * schermo inclinato all’indietro e il display (filo chiaro) rivolto a lei.
  */
 const laptop = (x: number, y: number, dir = 1) => `<g transform="translate(${x},${y}) scale(${dir},1)">` +
   `<rect class="laptop" x="0" y="-2.6" width="28" height="2.6" rx="1"/>` +
@@ -89,7 +89,7 @@ export const SCENE: Record<ScenaIllustrazione, () => string> = {
     `${r(251,202,34,20,'arredo',3)}`,
 
   'analisi': () => fondale + pavimento +
-    // Monitor sulla scrivania: il piano è all'altezza dei gomiti di chi siede.
+    // Monitor sulla scrivania: il piano è all’altezza dei gomiti di chi siede.
     `<g>${r(150,62,96,66,'pannello',4)}
       <g class="grafico vivo">${r(164,102,12,18,'barra b1',1)}${r(182,90,12,30,'barra b2',1)}${r(200,96,12,24,'barra b3',1)}${r(218,80,12,40,'barra b4',1)}</g>
       ${r(194,128,8,10,'arredo')}${r(180,136,36,4,'arredo',2)}

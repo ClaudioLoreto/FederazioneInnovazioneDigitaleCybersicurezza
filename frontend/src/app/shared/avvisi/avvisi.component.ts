@@ -31,7 +31,7 @@ import { AvvisiService } from './avvisi.service';
   styles: [`
     .pila {
       position: fixed; right: 20px; bottom: 20px; z-index: 90;
-      display: grid; gap: 10px; width: min(380px, calc(100vw - 32px));
+      display: grid; gap: 10px; width: min(380px, calc(100% - 32px));
       pointer-events: none;
     }
     .avviso {

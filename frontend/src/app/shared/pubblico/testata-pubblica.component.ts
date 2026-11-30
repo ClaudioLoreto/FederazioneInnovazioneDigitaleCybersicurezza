@@ -64,7 +64,7 @@ export class TestataPubblicaComponent implements OnInit, OnDestroy {
     else this.router.navigate(['/'], id === 'inizio' ? {} : { fragment: id });
   }
 
-  /** Porta il fuoco all'inizio del contenuto (l'ancora da sola non lo sposta). */
+  /** Porta il fuoco all’inizio del contenuto (l’ancora da sola non lo sposta). */
   vaiAlContenuto(ev: Event): void {
     ev.preventDefault();
     const main = document.getElementById('contenuto');

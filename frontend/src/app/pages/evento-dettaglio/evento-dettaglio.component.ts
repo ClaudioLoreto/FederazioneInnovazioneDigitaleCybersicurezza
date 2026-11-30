@@ -44,7 +44,7 @@ type StatoIscrizione = 'libero' | 'invio' | 'iscritto' | 'annullamento' | 'error
     } @else if (!evento()) {
       <section class="tone-dark"><div class="container stato-pagina">
         @if (irraggiungibile()) {
-          <h1>Non riusciamo a caricare l'evento</h1>
+          <h1>Non riusciamo a caricare l’evento</h1>
           <p>Il servizio non risponde in questo momento. Riprova tra qualche minuto.</p>
           <a class="btn-primary" routerLink="/">Torna alla home</a>
         } @else {
@@ -64,14 +64,10 @@ type StatoIscrizione = 'libero' | 'invio' | 'iscritto' | 'annullamento' | 'error
 
           <div class="apertura-griglia">
             <div>
-              <span class="badge">{{ etichetta(e.pilastro) }}</span>
               <h1>{{ e.titolo }}</h1>
               @if (e.sottotitolo) { <p class="sottotitolo">{{ e.sottotitolo }}</p> }
               <p class="meta">
-                <span class="meta-voce">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M9 3v5M15 3v5"/></svg>
-                  <time [attr.datetime]="e.dataInizio">{{ e.dataInizio | date:'EEEE d MMMM y, HH:mm' }}</time>
-                </span>
+                <span class="badge">{{ etichetta(e.pilastro) }}</span>
                 <span class="meta-voce">
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
                   {{ e.luogo }}
@@ -102,14 +98,14 @@ type StatoIscrizione = 'libero' | 'invio' | 'iscritto' | 'annullamento' | 'error
                   </p>
                   <button type="button" class="btn-ghost pieno" (click)="annulla(e)" [disabled]="stato() === 'annullamento'">
                     @if (stato() === 'annullamento') { <span class="spinner" aria-hidden="true"></span> Annullamento }
-                    @else { Annulla l'iscrizione }
+                    @else { Annulla l’iscrizione }
                   </button>
                 } @else {
                   <button type="button" class="btn-primary pieno" (click)="iscriviti(e)" [disabled]="stato() === 'invio'">
                     @if (stato() === 'invio') { <span class="spinner" aria-hidden="true"></span> Iscrizione in corso }
-                    @else { Iscriviti all'evento }
+                    @else { Iscriviti all’evento }
                   </button>
-                  <p class="nota">Useremo i tuoi dati solo per organizzare l'evento.
+                  <p class="nota">Useremo i tuoi dati solo per organizzare l’evento.
                     <a routerLink="/privacy">Informativa sulla privacy</a></p>
                 }
                 @if (messaggio()) { <p class="nota" role="status">{{ messaggio() }}</p> }
@@ -134,7 +130,7 @@ type StatoIscrizione = 'libero' | 'invio' | 'iscritto' | 'annullamento' | 'error
           <div class="riepilogo">
             <h2>In breve</h2>
             <dl>
-              <div><dt>Quando</dt><dd>{{ e.dataInizio | date:'EEEE d MMMM y' }}@if (e.dataFine && giorni(e) > 0) { – {{ e.dataFine | date:'d MMMM' }} }</dd></div>
+              <div><dt>Quando</dt><dd>@if (e.dataFine && giorni(e) > 0) {dal {{ e.dataInizio | date:'d MMMM' }} al {{ e.dataFine | date:'d MMMM y' }}} @else {{{ e.dataInizio | date:'EEEE d MMMM y' }}}</dd></div>
               <div><dt>Orario</dt><dd>dalle {{ e.dataInizio | date:'HH:mm' }}</dd></div>
               <div><dt>Dove</dt><dd>{{ e.luogo }}</dd></div>
               <div><dt>Ambito</dt><dd>{{ etichetta(e.pilastro) }}</dd></div>
@@ -171,8 +167,8 @@ type StatoIscrizione = 'libero' | 'invio' | 'iscritto' | 'annullamento' | 'error
             <div class="correlati-griglia">
               @for (a of altri(); track a.id) {
                 <article class="correlato">
-                  <p class="correlato-meta"><span class="badge">{{ etichetta(a.pilastro) }}</span>{{ a.dataInizio | date:'d MMMM y' }}</p>
                   <h3><a [routerLink]="['/eventi', a.id]">{{ a.titolo }}</a></h3>
+                  <p class="correlato-meta"><span class="badge">{{ etichetta(a.pilastro) }}</span>{{ a.dataInizio | date:'d MMMM y' }}</p>
                   <p>{{ a.luogo }}</p>
                 </article>
               }
@@ -236,7 +232,7 @@ export class EventoDettaglioComponent implements OnInit, OnDestroy {
   });
 
   ngOnInit(): void {
-    // La pagina resta montata passando da un evento all'altro: si ricarica a
+    // La pagina resta montata passando da un evento all’altro: si ricarica a
     // ogni cambio di parametro.
     this.route.paramMap.subscribe((p: ParamMap) => this.carica(Number(p.get('id'))));
     this.vetrina.carica();
@@ -252,7 +248,7 @@ export class EventoDettaglioComponent implements OnInit, OnDestroy {
       this.evento.set(e);
       this.caricamento.set(false);
       if (e) {
-        this.titolo.setTitle(`${e.titolo} — FIDC`);
+        this.titolo.setTitle(`${e.titolo} | FIDC`);
         this.meta.updateTag({ name: 'description', content: e.sottotitolo || e.titolo });
         this.meta.updateTag({ property: 'og:title', content: e.titolo });
       }
@@ -299,7 +295,7 @@ export class EventoDettaglioComponent implements OnInit, OnDestroy {
     });
   }
 
-  /** Scarica un file .ics con l'evento, compatibile con tutti i calendari. */
+  /** Scarica un file .ics con l’evento, compatibile con tutti i calendari. */
   calendario(e: Evento): void {
     const inizio = new Date(e.dataInizio);
     const fine = e.dataFine && +new Date(e.dataFine) > +inizio ? new Date(e.dataFine) : new Date(+inizio + 2 * 3600000);

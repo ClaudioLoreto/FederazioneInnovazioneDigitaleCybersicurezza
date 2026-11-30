@@ -35,8 +35,8 @@ import { AvvisiComponent } from './shared/avvisi/avvisi.component';
   `,
   styles: [`
     :host { display: block; min-height: 100%; }
-    /* La scena di rete sta a z-index -1: questo strato la tiene sotto l'interfaccia
-       senza mandarla dietro all'intera pagina (vedi isolation in styles.scss). */
+    /* La scena di rete sta a z-index -1: questo strato la tiene sotto l’interfaccia
+       senza mandarla dietro all’intera pagina (vedi isolation in styles.scss). */
     .app-layer { position: relative; z-index: 1; min-height: 100%; }
   `]
 })

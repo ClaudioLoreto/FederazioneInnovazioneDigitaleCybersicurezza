@@ -36,7 +36,7 @@ export function etichettaImminenza(iso: string): string | null {
   return `Tra ${g} giorni`;
 }
 
-/** Vero se l'evento comincia entro una settimana. */
+/** Vero se l’evento comincia entro una settimana. */
 export const imminente = (e: Evento) => { const g = giorniA(e.dataInizio); return g >= 0 && g <= 7; };
 
 @Injectable({ providedIn: 'root' })

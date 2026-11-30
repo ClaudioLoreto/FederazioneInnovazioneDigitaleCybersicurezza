@@ -236,6 +236,6 @@ export const MENU: VoceMenu[] = [
   { label: 'Formazione', ancora: 'pilastro-formazione' },
   { label: 'Ricerca', ancora: 'pilastro-ricerca' },
   { label: 'Progetti', ancora: 'progetti', serve: 'progetti' },
-  { label: 'News', ancora: 'news', serve: 'news' },
+  { label: 'Notizie', ancora: 'news', serve: 'news' },
   { label: 'Contatti', ancora: 'contatti', serve: 'contatti' }
 ];

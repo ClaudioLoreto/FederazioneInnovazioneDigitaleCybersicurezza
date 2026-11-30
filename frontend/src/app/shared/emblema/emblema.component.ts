@@ -8,7 +8,7 @@
 //   - 'nucleo'                   → <fidc-security-core>, nucleo geometrico.
 //
 //  Il componente legge la scelta da ThemeService, quindi cambia in tempo
-//  reale anche durante l'anteprima del builder.
+//  reale anche durante l’anteprima del builder.
 // =============================================================================
 
 import { Component, computed, inject, input } from '@angular/core';
@@ -16,7 +16,7 @@ import { SafeLogoComponent } from '../safe-logo/safe-logo.component';
 import { EmblemaTemaComponent } from '../emblemi/emblema-tema.component';
 import { ThemeService } from '../theme/theme.service';
 
-/** Le figure disponibili per l'hero. */
+/** Le figure disponibili per l’hero. */
 export type EmblemaHero = 'cassaforte' | 'scudo' | 'nucleo';
 
 /**
@@ -77,7 +77,7 @@ export type EmblemaHero = 'cassaforte' | 'scudo' | 'nucleo';
 })
 export class SecurityCoreComponent {}
 
-/** Mostra l'emblema scelto nel velo attivo (o quello forzato via input). */
+/** Mostra l’emblema scelto nel velo attivo (o quello forzato via input). */
 @Component({
   selector: 'fidc-emblema',
   standalone: true,

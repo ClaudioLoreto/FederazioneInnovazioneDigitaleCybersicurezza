@@ -67,11 +67,11 @@ const PASSO = 12;
                 <div class="griglia-news">
                   @for (n of g.news; track n.id) {
                     <article class="scheda">
+                      <h3><a class="esteso" [routerLink]="['/news', n.id]">{{ n.titolo }}</a></h3>
                       <p class="scheda-meta">
                         <span class="badge">{{ etichetta(n.pilastro) }}</span>
                         @if (n.dataPubblicazione) { <time [attr.datetime]="n.dataPubblicazione">{{ n.dataPubblicazione | date:'d MMMM yyyy' }}</time> }
                       </p>
-                      <h3><a class="esteso" [routerLink]="['/news', n.id]">{{ n.titolo }}</a></h3>
                       <p class="scheda-sommario">{{ n.sommario }}</p>
                     </article>
                   }

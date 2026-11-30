@@ -96,10 +96,10 @@ const TAG_AMMESSI = new Set([
     :host { display: block; }
 
     .editor-testo {
-      border: 1px solid var(--surface-border);
+      border: 1px solid color-mix(in srgb, var(--text) 64%, transparent);
       border-radius: var(--radius);
       background: var(--surface-strong);
-      transition: border-color .24s, box-shadow .24s;
+      transition: border-color .2s;
     }
     .editor-testo.attivo { border-color: var(--accent); box-shadow: var(--glow-focus); }
 
@@ -126,7 +126,7 @@ const TAG_AMMESSI = new Set([
       font-size: .95rem; line-height: 1.65; color: var(--text);
       outline: none; overflow-wrap: break-word;
     }
-    /* Il segnaposto è un contenuto generato: compare solo quando l'area è
+    /* Il segnaposto è un contenuto generato: compare solo quando l’area è
        davvero vuota, cioè quando il browser non ha ancora inserito nulla. */
     .area:empty::before {
       content: attr(data-segnaposto);
@@ -154,14 +154,14 @@ const TAG_AMMESSI = new Set([
 export class EditorTestoComponent implements ControlValueAccessor {
   /** Descrizione del campo, per i lettori di schermo. */
   @Input() etichetta = 'Contenuto';
-  /** Testo mostrato quando l'editor è vuoto. */
+  /** Testo mostrato quando l’editor è vuoto. */
   @Input() segnaposto = 'Scrivi qui il testo…';
 
   @ViewChild('area', { static: true }) private area!: ElementRef<HTMLElement>;
 
   readonly attivo = signal(false);
 
-  /** Bottoni della barra, nell'ordine in cui compaiono. */
+  /** Bottoni della barra, nell’ordine in cui compaiono. */
   readonly comandi: Comando[] = [
     { id: 'bold', simbolo: 'G', descrizione: 'Grassetto', scorciatoia: 'Ctrl+B' },
     { id: 'italic', simbolo: 'C', descrizione: 'Corsivo', scorciatoia: 'Ctrl+I' },
@@ -180,7 +180,7 @@ export class EditorTestoComponent implements ControlValueAccessor {
   // --- collegamento con i moduli Angular -------------------------------------
 
   writeValue(v: string): void {
-    // Si scrive nell'area solo quando il valore arriva da fuori (caricamento di
+    // Si scrive nell’area solo quando il valore arriva da fuori (caricamento di
     // una news esistente). Riscriverla a ogni battuta sposterebbe il cursore.
     const html = v ?? '';
     if (this.area.nativeElement.innerHTML !== html) {
@@ -256,7 +256,7 @@ export class EditorTestoComponent implements ControlValueAccessor {
     contenitore.innerHTML = html;
 
     const visita = (nodo: Element) => {
-      // Si copia l'elenco: rimuovendo elementi durante la visita, la raccolta
+      // Si copia l’elenco: rimuovendo elementi durante la visita, la raccolta
       // viva del DOM salterebbe dei nodi.
       for (const figlio of Array.from(nodo.children)) {
         visita(figlio);
@@ -272,7 +272,7 @@ export class EditorTestoComponent implements ControlValueAccessor {
           if (!tieni) figlio.removeAttribute(attributo.name);
         }
         if (figlio.tagName === 'A') {
-          // I collegamenti verso l'esterno si aprono in una scheda nuova, con
+          // I collegamenti verso l’esterno si aprono in una scheda nuova, con
           // le protezioni standard contro la manipolazione della finestra.
           figlio.setAttribute('target', '_blank');
           figlio.setAttribute('rel', 'noopener noreferrer');

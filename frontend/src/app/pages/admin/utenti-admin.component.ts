@@ -28,7 +28,7 @@ import { AssettoPermessi, assettoDaRuolo, livello, normalizza, riassunto } from 
     <header class="head">
       <div>
         <h1>Account</h1>
-        <p class="scope">Le persone registrate alla piattaforma e il loro livello d'accesso.</p>
+        <p class="scope">Le persone registrate alla piattaforma e il loro livello d’accesso.</p>
       </div>
     </header>
 
@@ -69,7 +69,7 @@ export class UtentiAdminComponent implements OnInit {
   readonly utenti = signal<UtenteAdmin[]>([]);
   readonly caricamento = signal(true);
 
-  /** Id dell'utente corrente (per nascondere le azioni su se stessi). */
+  /** Id dell’utente corrente (per nascondere le azioni su se stessi). */
   readonly meId = this.auth.userId;
 
   ngOnInit(): void { this.carica(); }

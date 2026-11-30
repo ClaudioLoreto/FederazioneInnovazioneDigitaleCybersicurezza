@@ -97,7 +97,7 @@ $c-cream:     #FFF0D9;   // crema: fondi chiari, testo su scuro
   // Ombre e bagliori costruiti sugli accenti della rampa.
   --glow-focus:  0 0 0 2px var(--#{$t}-signal), 0 0 0 6px var(--#{$t}-accent-soft);
   --glow-accent: 0 10px 28px -8px var(--#{$t}-accent);
-  --shadow-card: 0 1px 0 var(--#{$t}-card-border), 0 18px 40px -24px #{rgba($c-deep-blue, .55)};
+  --shadow-card: 0 1px 0 var(--#{$t}-card-border), 0 18px 40px -24px color-mix(in srgb, var(--c-deep-blue) 55%, transparent);
 
   // Alias storici, usati da componenti non ancora convertiti. Non usarli.
   --glass-bg:      var(--#{$t}-surface);

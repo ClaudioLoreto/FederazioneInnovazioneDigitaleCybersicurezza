@@ -70,7 +70,7 @@ const VUOTO: DocumentoForm = {
         <p>{{ f.notaRevisione }}</p>
       </div>
       <p class="flusso-info" *ngIf="!f.id && !flusso.pubblicaDaSe">
-        Quando lo invii, il documento passa a chi lo revisiona: sarà disponibile dopo l'approvazione.
+        Quando lo invii, il documento passa a chi lo revisiona: sarà disponibile dopo l’approvazione.
       </p>
       <form (ngSubmit)="salva(statoPrincipale(f))" #fr="ngForm">
         <div class="grid">
@@ -97,7 +97,7 @@ const VUOTO: DocumentoForm = {
         <div class="actions">
           <button type="button" class="ghost" (click)="annulla()">Annulla</button>
           <ng-container *ngIf="revisioneInCorso(f); else azioniAutore">
-            <button type="button" class="ghost" [disabled]="salvataggio()" (click)="rimandaDalModulo(f)">Rimanda all'autore</button>
+            <button type="button" class="ghost" [disabled]="salvataggio()" (click)="rimandaDalModulo(f)">Rimanda all’autore</button>
             <button type="submit" class="primary" [disabled]="salvataggio() || fr.invalid">
               {{ salvataggio() ? 'Salvataggio…' : 'Approva e pubblica' }}
             </button>
@@ -231,9 +231,9 @@ export class DocumentiAdminComponent implements OnInit {
       stato
     };
     const esito: Record<StatoContenuto, [string, string]> = {
-      Pubblicato: [this.revisioneInCorso(f) ? 'Documento approvato' : f.stato === 'Pubblicato' ? 'Documento aggiornato' : 'Documento pubblicato', "Lo trovi nell'area documenti."],
-      InRevisione: ['Documento inviato in revisione', "Sarà disponibile dopo l'approvazione."],
-      DaRivedere: ["Documento rimandato all'autore", ''],
+      Pubblicato: [this.revisioneInCorso(f) ? 'Documento approvato' : f.stato === 'Pubblicato' ? 'Documento aggiornato' : 'Documento pubblicato', "Lo trovi nell’area documenti."],
+      InRevisione: ['Documento inviato in revisione', "Sarà disponibile dopo l’approvazione."],
+      DaRivedere: ["Documento rimandato all’autore", ''],
       Bozza: ['Bozza salvata', 'Non è scaricabile finché non lo pubblichi o lo invii in revisione.']
     };
 
@@ -255,26 +255,26 @@ export class DocumentiAdminComponent implements OnInit {
     });
   }
 
-  /** Rimanda un documento all'autore con una nota obbligatoria. */
+  /** Rimanda un documento all’autore con una nota obbligatoria. */
   async rimanda(d: Documento): Promise<void> {
     const nota = await this.dialogo.chiedi({
-      titolo: "Rimandare il documento all'autore?",
-      messaggio: `"${d.titolo}" torna all'autore con la tua nota e non sarà disponibile finché non lo rimanda in revisione.`,
+      titolo: "Rimandare il documento all’autore?",
+      messaggio: `"${d.titolo}" torna all’autore con la tua nota e non sarà disponibile finché non lo rimanda in revisione.`,
       azione: 'Rimanda',
-      campo: { etichetta: "Nota per l'autore", segnaposto: 'Che cosa va corretto o completato?', obbligatorio: true }
+      campo: { etichetta: "Nota per l’autore", segnaposto: 'Che cosa va corretto o completato?', obbligatorio: true }
     });
     if (nota === null) return;
     this.api.rimanda('documenti', d.id, nota).subscribe({
       next: () => {
         this.documenti.set(this.documenti().map((x) => x.id === d.id ? { ...x, stato: 'DaRivedere', notaRevisione: nota } : x));
         if (this.form()?.id === d.id) this.form.set(null);
-        this.avvisi.conferma("Documento rimandato all'autore", d.titolo);
+        this.avvisi.conferma("Documento rimandato all’autore", d.titolo);
       },
       error: () => this.dialogo.avvisa('Invio della nota non riuscito', 'Il documento è ancora in revisione. Riprova tra qualche istante.')
     });
   }
 
-  /** "Rimanda all'autore" dal modulo di revisione. */
+  /** "Rimanda all’autore" dal modulo di revisione. */
   rimandaDalModulo(f: DocumentoForm): void {
     const d = this.documenti().find((x) => x.id === f.id);
     if (d) this.rimanda(d);

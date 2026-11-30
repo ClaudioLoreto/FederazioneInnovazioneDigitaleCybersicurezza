@@ -30,15 +30,18 @@
   font-family: var(--font-body); font-weight: 600; line-height: 1.2;
   border-radius: max(var(--radius), 3px);
   cursor: pointer; white-space: nowrap;
-  transition: background .2s, color .2s, border-color .2s, transform .25s var(--ease-spatial), box-shadow .25s;
+  // Solo colori in transizione: l'anello di fuoco compare subito.
+  transition: background .2s, color .2s, border-color .2s;
   &:focus-visible { outline: none; box-shadow: var(--glow-focus); }
+  &:active:not(:disabled) { transform: translateY(1px); }
   &:disabled { opacity: .55; cursor: not-allowed; transform: none; }
 }
 .primary {
   min-height: 46px; padding: 11px 22px; font-size: 1rem;
   background: var(--accent); color: var(--on-accent);
   border: 1.5px solid var(--btn-edge, transparent);
-  &:hover:not(:disabled) { transform: translateY(-2px); box-shadow: var(--glow-accent); }
+  // Un solo segnale all'hover: il colore si scurisce di un passo.
+  &:hover:not(:disabled) { background: color-mix(in srgb, var(--accent) 88%, var(--on-accent)); }
 }
 .ghost {
   min-height: 46px; padding: 11px 20px; font-size: 1rem;
@@ -129,7 +132,7 @@
 .iscritti-testa { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 18px; h2 { margin-bottom: 4px; } }
 .riempimento { margin-bottom: 18px; p { margin-top: 8px; color: var(--text-soft); } strong { color: var(--text); font-size: 1.15rem; } }
 .riempimento-barra { height: 8px; border-radius: 4px; background: var(--surface); overflow: hidden;
-  span { display: block; height: 100%; background: var(--signal); border-radius: 4px; transition: width .6s var(--ease-spatial); } }
+  span { display: block; height: 100%; background: var(--signal); border-radius: 4px; transform-origin: left center; transition: transform .6s var(--ease-spatial); } }
 .iscritti table a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-strong); }
 
 // ---- Tabella dei contenuti ---------------------------------------------------------------

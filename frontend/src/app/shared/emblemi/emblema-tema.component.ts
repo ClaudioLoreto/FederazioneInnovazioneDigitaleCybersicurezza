@@ -163,7 +163,7 @@ export class EmblemaTemaComponent implements AfterViewInit, OnDestroy {
   /** Emblema protagonista: alone che respira e scansione lenta. */
   readonly vivo = input(false);
 
-  /** Diventa true la prima volta che l'emblema entra nella finestra. */
+  /** Diventa true la prima volta che l’emblema entra nella finestra. */
   visto = false;
   private readonly host = inject(ElementRef<HTMLElement>);
   private osservatore?: IntersectionObserver;

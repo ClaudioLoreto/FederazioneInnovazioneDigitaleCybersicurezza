@@ -13,10 +13,6 @@
   <!-- =============================== HERO =============================== -->
   <section class="hero tone-dark" id="inizio" aria-labelledby="slogan">
     <div class="container hero-inner brackets">
-      <p class="hero-stato" aria-hidden="true">
-        <span class="led"></span> Rete della Federazione operativa
-        <span class="ora" #orologio></span>
-      </p>
 
       <h1 class="slogan" id="slogan" [attr.aria-label]="sloganIntero()">
         <span class="slogan-testo" #slogan aria-hidden="true">@for (r of righeSlogan(); track $index) {<span class="riga" [textContent]="r"></span>@if (!$last) {<span class="spazio">{{ ' ' }}</span>}}</span><span class="cursore" aria-hidden="true"></span>
@@ -185,12 +181,12 @@
       <div class="progetti">
         @for (p of c().progetti; track p.codice; let i = $index) {
           <article class="progetto brackets" [fidcReveal]="i * 90">
-            @if (i === 0) { <fidc-emblema-tema class="progetto-emblema" [tipo]="p.emblema" aria-hidden="true"></fidc-emblema-tema> }
+            @if (i === 0 || c().progetti.length === 2) { <fidc-emblema-tema class="progetto-emblema" [tipo]="p.emblema" aria-hidden="true"></fidc-emblema-tema> }
+            <h3>{{ p.titolo }}</h3>
             <div class="progetto-meta">
               <span class="badge" [class.badge-strong]="p.stato === 'In corso'">{{ p.stato }}</span>
               <span class="progetto-cat">{{ p.categoria }}</span>
             </div>
-            <h3>{{ p.titolo }}</h3>
             <p class="progetto-desc">{{ p.descrizione }}</p>
             <p class="progetto-impatto">{{ p.impatto }}</p>
           </article>
@@ -207,7 +203,7 @@
       <header class="sezione-testa sezione-testa-riga" fidcReveal>
         <div>
           <h2 id="t-eventi">Prossimi eventi</h2>
-          <p>Summit, laboratori e giornate formative in tutta Italia. L'iscrizione è riservata
+          <p>Summit, laboratori e giornate formative in tutta Italia. L’iscrizione è riservata
              a chi ha un account della Federazione.</p>
         </div>
         <div class="testa-azioni">
@@ -229,11 +225,11 @@
                 <span class="mese">{{ e.dataInizio | date:'MMM yyyy' }}</span>
               </time>
               <div class="evento-corpo">
+                <h3><a class="esteso" [routerLink]="['/eventi', e.id]">{{ e.titolo }}</a></h3>
                 <p class="evento-meta">
                   <span class="badge">{{ etichetta(e.pilastro) }}</span>
                   @if (imminenza(e); as q) { <span class="badge imminenza" [class.badge-strong]="evidenzia(e)">{{ q }}</span> }
                 </p>
-                <h3><a class="esteso" [routerLink]="['/eventi', e.id]">{{ e.titolo }}</a></h3>
                 <p>{{ e.sottotitolo || e.descrizione }}</p>
               </div>
               <div class="evento-luogo">
@@ -275,13 +271,13 @@
                 </div>
               }
               <div class="articolo-corpo">
+                <h3><a class="esteso" [routerLink]="['/news', n.id]">{{ n.titolo }}</a></h3>
                 <p class="articolo-meta">
                   <span class="badge">{{ etichetta(n.pilastro) }}</span>
                   @if (n.dataPubblicazione) {
                     <time [attr.datetime]="n.dataPubblicazione">{{ n.dataPubblicazione | date:'d MMMM yyyy' }}</time>
                   }
                 </p>
-                <h3><a class="esteso" [routerLink]="['/news', n.id]">{{ n.titolo }}</a></h3>
                 <p class="articolo-sommario">{{ n.sommario }}</p>
               </div>
             </article>

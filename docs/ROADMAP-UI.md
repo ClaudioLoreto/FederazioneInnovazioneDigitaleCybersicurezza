@@ -160,3 +160,4 @@ compilato e provato su un database nuovo: in questo ambiente NuGet non è raggiu
 | 2026-11-27 | Corretto: il testo HTML di news e pagine legali ignorava la tipografia dell'articolo | `dettaglio.scss` |
 | 2026-11-27 | La mia area (eventi, profilo, newsletter, password, cancellazione) e recupero della password | `area-personale`, `password/*` |
 | 2026-11-27 | Dopo l'accesso un Socio va nella sua area; testata e piè di pagina cambiano da collegati | `admin-login`, `backofficeGuard`, `shared/pubblico` |
+| 2026-11-30 | Rifinitura con Hallmark su 25 pagine e 3 veli: bordi dei campi a 3:1, anello di fuoco immediato, un solo effetto al passaggio del mouse, comandi a 44px, niente occhielli, trattini e puntini nei testi, nome del marchio leggibile, biglietto dell’evento leggibile nel velo 2 | `styles.scss` (timbro Hallmark), `DESIGN.md`, `.hallmark/log.json` |

@@ -20,7 +20,7 @@ export const routes: Routes = [
     path: '',
     component: LandingComponent,
     pathMatch: 'full',
-    title: 'FIDC — Federazione Innovazione, Digitale e Cybersicurezza'
+    title: 'Federazione Innovazione, Digitale e Cybersicurezza'
   },
 
   // Pagine di dettaglio pubbliche: ogni card di news ed eventi porta qui.
@@ -28,49 +28,49 @@ export const routes: Routes = [
   {
     path: 'eventi',
     pathMatch: 'full',
-    title: 'FIDC — Calendario degli eventi',
+    title: 'Calendario degli eventi | FIDC',
     loadComponent: () => import('./pages/calendario-eventi/calendario-eventi.component').then((m) => m.CalendarioEventiComponent)
   },
   {
     path: 'news',
     pathMatch: 'full',
-    title: 'FIDC — Notizie',
+    title: 'Notizie | FIDC',
     loadComponent: () => import('./pages/archivio-news/archivio-news.component').then((m) => m.ArchivioNewsComponent)
   },
   // Pagine legali: un componente, quattro testi modificabili dal backoffice.
   {
     path: 'privacy',
-    title: 'FIDC — Privacy',
+    title: 'Informativa sulla privacy | FIDC',
     data: { chiave: 'privacy' },
     loadComponent: () => import('./pages/pagina-legale/pagina-legale.component').then((m) => m.PaginaLegaleComponent)
   },
   {
     path: 'cookie',
-    title: 'FIDC — Cookie',
+    title: 'Cookie | FIDC',
     data: { chiave: 'cookie' },
     loadComponent: () => import('./pages/pagina-legale/pagina-legale.component').then((m) => m.PaginaLegaleComponent)
   },
   {
     path: 'note-legali',
-    title: 'FIDC — Note legali',
+    title: 'Note legali | FIDC',
     data: { chiave: 'noteLegali' },
     loadComponent: () => import('./pages/pagina-legale/pagina-legale.component').then((m) => m.PaginaLegaleComponent)
   },
   {
     path: 'accessibilita',
-    title: 'FIDC — Accessibilità',
+    title: 'Accessibilità | FIDC',
     data: { chiave: 'accessibilita' },
     loadComponent: () => import('./pages/pagina-legale/pagina-legale.component').then((m) => m.PaginaLegaleComponent)
   },
   {
     path: 'eventi/:id',
-    title: 'FIDC — Evento',
+    title: 'Evento | FIDC',
     loadComponent: () =>
       import('./pages/evento-dettaglio/evento-dettaglio.component').then((m) => m.EventoDettaglioComponent)
   },
   {
     path: 'news/:id',
-    title: 'FIDC — Notizia',
+    title: 'Notizia | FIDC',
     loadComponent: () =>
       import('./pages/news-dettaglio/news-dettaglio.component').then((m) => m.NewsDettaglioComponent)
   },
@@ -78,7 +78,7 @@ export const routes: Routes = [
   // Registrazione utente pubblica (salva su SQLite via .NET API)
   {
     path: 'registrati',
-    title: 'FIDC — Registrazione',
+    title: 'Registrazione | FIDC',
     loadComponent: () =>
       import('./pages/registrazione/registrazione.component').then((m) => m.RegistrazioneComponent)
   },
@@ -86,7 +86,7 @@ export const routes: Routes = [
   // Conferma email (atterraggio dal link Resend)
   {
     path: 'conferma-email',
-    title: 'FIDC — Conferma email',
+    title: 'Conferma dell’email | FIDC',
     loadComponent: () =>
       import('./pages/conferma-email/conferma-email.component').then((m) => m.ConfermaEmailComponent)
   },
@@ -96,7 +96,7 @@ export const routes: Routes = [
   {
     path: 'area-documenti',
     canActivate: [authGuard],
-    title: 'FIDC — Area Documenti Riservata',
+    title: 'Area documenti | FIDC',
     loadComponent: () =>
       import('./pages/area-documenti/area-documenti.component').then((m) => m.AreaDocumentiComponent)
   },
@@ -106,28 +106,28 @@ export const routes: Routes = [
   {
     path: 'area-personale',
     canActivate: [authGuard],
-    title: 'FIDC — La mia area',
+    title: 'La mia area | FIDC',
     loadComponent: () => import('./pages/area-personale/area-personale.component').then((m) => m.AreaPersonaleComponent)
   },
   {
     path: 'password-dimenticata',
-    title: 'FIDC — Recupero della password',
+    title: 'Recupero della password | FIDC',
     loadComponent: () => import('./pages/password/password-dimenticata.component').then((m) => m.PasswordDimenticataComponent)
   },
   {
     path: 'reimposta-password',
-    title: 'FIDC — Nuova password',
+    title: 'Nuova password | FIDC',
     loadComponent: () => import('./pages/password/password-dimenticata.component').then((m) => m.ReimpostaPasswordComponent)
   },
   {
     path: 'login',
-    title: 'FIDC — Accesso',
+    title: 'Accesso | FIDC',
     loadComponent: () =>
       import('./pages/admin-login/admin-login.component').then((m) => m.AdminLoginComponent)
   },
   {
     path: 'admin/login',
-    title: 'FIDC — Accesso backoffice',
+    title: 'Accesso al backoffice | FIDC',
     loadComponent: () =>
       import('./pages/admin-login/admin-login.component').then((m) => m.AdminLoginComponent)
   },
@@ -146,28 +146,28 @@ export const routes: Routes = [
       { path: '', pathMatch: 'full', redirectTo: 'dashboard' },
       {
         path: 'dashboard',
-        title: 'FIDC — Dashboard',
+        title: 'Panoramica | Backoffice FIDC',
         loadComponent: () =>
           import('./pages/admin/dashboard-home.component').then((m) => m.DashboardHomeComponent)
       },
       {
         path: 'eventi',
         canActivate: [permessoGuard(...permessiArea('eventi'))],
-        title: 'FIDC — Gestione Eventi',
+        title: 'Eventi | Backoffice FIDC',
         loadComponent: () =>
           import('./pages/admin/eventi-admin.component').then((m) => m.EventiAdminComponent)
       },
       {
         path: 'news',
         canActivate: [permessoGuard(...permessiArea('news'))],
-        title: 'FIDC — Gestione News',
+        title: 'News | Backoffice FIDC',
         loadComponent: () =>
           import('./pages/admin/news-admin.component').then((m) => m.NewsAdminComponent)
       },
       {
         path: 'documenti',
         canActivate: [permessoGuard(...permessiArea('documenti'))],
-        title: 'FIDC — Area Documenti',
+        title: 'Documenti | Backoffice FIDC',
         loadComponent: () =>
           import('./pages/admin/documenti-admin.component').then((m) => m.DocumentiAdminComponent)
       },
@@ -175,14 +175,14 @@ export const routes: Routes = [
       {
         path: 'utenti',
         canActivate: [permessoGuard('utenti.gestire')],
-        title: 'FIDC — Gestione Utenti',
+        title: 'Account | Backoffice FIDC',
         loadComponent: () =>
           import('./pages/admin/utenti-admin.component').then((m) => m.UtentiAdminComponent)
       },
       {
         path: 'newsletter',
         canActivate: [permessoGuard('newsletter.gestire')],
-        title: 'FIDC — Newsletter',
+        title: 'Newsletter | Backoffice FIDC',
         loadComponent: () =>
           import('./pages/admin/newsletter-admin.component').then((m) => m.NewsletterAdminComponent)
       },
@@ -191,21 +191,21 @@ export const routes: Routes = [
       {
         path: 'impostazioni',
         canActivate: [permessoGuard('sito.aspetto')],
-        title: 'FIDC — Impostazioni & Tema',
+        title: 'Aspetto del sito | Backoffice FIDC',
         loadComponent: () =>
           import('./pages/admin/impostazioni-tema.component').then((m) => m.ImpostazioniTemaComponent)
       },
       {
         path: 'contenuti',
         canActivate: [permessoGuard('sito.contenuti')],
-        title: 'FIDC — Contenuti del sito',
+        title: 'Contenuti del sito | Backoffice FIDC',
         loadComponent: () =>
           import('./pages/admin/contenuti-admin.component').then((m) => m.ContenutiAdminComponent)
       },
       {
         path: 'permessi',
         canActivate: [superUserGuard],
-        title: 'FIDC — Permessi',
+        title: 'Permessi | Backoffice FIDC',
         loadComponent: () =>
           import('./pages/admin/permessi-admin.component').then((m) => m.PermessiAdminComponent)
       }
@@ -215,7 +215,7 @@ export const routes: Routes = [
   // Indirizzo sconosciuto: una pagina che lo dice e propone dove andare.
   {
     path: '**',
-    title: 'FIDC — Pagina non trovata',
+    title: 'Pagina non trovata | FIDC',
     loadComponent: () =>
       import('./pages/non-trovata/non-trovata.component').then((m) => m.NonTrovataComponent)
   }

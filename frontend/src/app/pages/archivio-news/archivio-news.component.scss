@@ -20,6 +20,6 @@
   &.scheletro { min-height: 180px; }
   h3 { font-size: 1.2rem; line-height: 1.3; }
 }
-.scheda-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; font-size: .9rem; color: var(--card-soft); }
+.scheda-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 10px 0 8px; font-size: .9rem; color: var(--card-soft); }
 .scheda-sommario { color: var(--card-soft); line-height: 1.55; }
 .altre { display: grid; justify-items: center; gap: 12px; margin-top: 32px; p { color: var(--text-soft); } }

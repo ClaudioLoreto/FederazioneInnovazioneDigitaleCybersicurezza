@@ -10,7 +10,7 @@
         </nav>
         <h1>Calendario degli eventi</h1>
         <p class="sottotitolo">Summit, laboratori e giornate formative della Federazione.
-          L'iscrizione è riservata a chi ha un account.</p>
+          L’iscrizione è riservata a chi ha un account.</p>
       </div>
       <fidc-emblema-tema class="apertura-emblema" tipo="calendario" [vivo]="true" aria-hidden="true"></fidc-emblema-tema>
     </div>
@@ -82,6 +82,7 @@
         <!-- ELENCO -->
         <section class="elenco" aria-labelledby="t-elenco" aria-live="polite">
           <h2 id="t-elenco" class="elenco-titolo">{{ titoloElenco() }}</h2>
+          @if (!caricamento()) { <p class="elenco-conta">{{ contaElenco() }}</p> }
 
           @if (caricamento()) {
             @for (s of [1, 2, 3]; track s) { <div class="evento-riga scheletro"></div> }
@@ -94,12 +95,12 @@
                   <span class="ora">{{ e.dataInizio | date:'HH:mm' }}</span>
                 </time>
                 <div class="er-corpo">
+                  <h3><a class="esteso" [routerLink]="['/eventi', e.id]">{{ e.titolo }}</a></h3>
                   <p class="er-meta">
                     <span class="badge">{{ etichetta(e.pilastro) }}</span>
                     @if (concluso(e)) { <span class="badge concluso">Concluso</span> }
                     @else { @if (imminenza(e); as q) { <span class="badge" [class.badge-strong]="evidente(e)">{{ q }}</span> } }
                   </p>
-                  <h3><a class="esteso" [routerLink]="['/eventi', e.id]">{{ e.titolo }}</a></h3>
                   @if (e.sottotitolo) { <p class="er-sotto">{{ e.sottotitolo }}</p> }
                   <p class="er-luogo">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>

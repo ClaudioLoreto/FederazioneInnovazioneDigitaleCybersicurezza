@@ -65,7 +65,7 @@ const contenuti = (area: AreaContenuti, nome: string, cosa: string, art: string,
     { chiave: `${area}.scrivere`, breve: scrive, descrizione: `${scrive} ${cosa} e modifica i propri` },
     { chiave: `${area}.pubblicare`, breve: 'Pubblica da sé', descrizione: `Pubblica i propri ${cosa} senza passare dalla revisione`, richiede: `${area}.scrivere` },
     { chiave: `${area}.modificare`, breve: 'Modifica altrui', descrizione: `Modifica ${cosa} di altri autori` },
-    { chiave: `${area}.revisionare`, breve: 'Revisiona', descrizione: `Rivede ${art} ${cosa} in attesa: li approva e pubblica, o li rimanda all'autore` }
+    { chiave: `${area}.revisionare`, breve: 'Revisiona', descrizione: `Rivede ${art} ${cosa} in attesa: li approva e pubblica, o li rimanda all’autore` }
   ]
 });
 
@@ -74,7 +74,7 @@ export const AREE_PERMESSI: AreaPermessi[] = [
   contenuti('news', 'News', 'articoli', 'gli'),
   (() => {
     const a = contenuti('eventi', 'Eventi', 'eventi', 'gli');
-    a.voci.push({ chiave: 'eventi.iscritti', breve: 'Iscritti', descrizione: "Vede l'elenco degli iscritti e lo esporta" });
+    a.voci.push({ chiave: 'eventi.iscritti', breve: 'Iscritti', descrizione: "Vede l’elenco degli iscritti e lo esporta" });
     return a;
   })(),
   contenuti('documenti', 'Documenti', 'documenti', 'i', 'Carica'),
@@ -85,7 +85,7 @@ export const AREE_PERMESSI: AreaPermessi[] = [
       { chiave: 'newsletter.gestire', breve: 'Newsletter', descrizione: 'Gestisce gli iscritti alla newsletter' },
       { chiave: 'utenti.gestire', breve: 'Account', descrizione: 'Gestisce gli account: conferme ed eliminazioni' },
       { chiave: 'sito.contenuti', breve: 'Testi del sito', descrizione: 'Modifica i testi istituzionali, gli annunci e i contenuti in evidenza' },
-      { chiave: 'sito.aspetto', breve: 'Aspetto', descrizione: "Cambia l'aspetto del sito: velo, colori, caratteri, emblema" }
+      { chiave: 'sito.aspetto', breve: 'Aspetto', descrizione: "Cambia l’aspetto del sito: velo, colori, caratteri, emblema" }
     ]
   }
 ];
@@ -124,17 +124,17 @@ export const MODELLI: ModelloPermessi[] = [
     assetto: { direzione: true, permessi: [] } }
 ];
 
-/** Vero se l'assetto consente il permesso (la Direzione può tutto). */
+/** Vero se l’assetto consente il permesso (la Direzione può tutto). */
 export function consente(a: AssettoPermessi | null | undefined, p: Permesso): boolean {
   return !!a && (a.direzione || a.permessi.includes(p));
 }
 
-/** Vero se l'assetto consente almeno uno dei permessi. */
+/** Vero se l’assetto consente almeno uno dei permessi. */
 export function consenteUno(a: AssettoPermessi | null | undefined, ps: Permesso[]): boolean {
   return ps.some((p) => consente(a, p));
 }
 
-/** Permessi di un'area di contenuto. */
+/** Permessi di un’area di contenuto. */
 export const permessiArea = (area: AreaContenuti): Permesso[] =>
   TUTTI_I_PERMESSI.filter((p) => p.startsWith(area + '.'));
 
@@ -161,7 +161,7 @@ export function assettoDaRuolo(ruolo: string | null | undefined): AssettoPermess
   return { direzione: false, permessi: [] };
 }
 
-/** Livello d'accesso mostrato all'utente: tre parole, non sigle tecniche. */
+/** Livello d’accesso mostrato all’utente: tre parole, non sigle tecniche. */
 export type Livello = 'Direzione' | 'Redazione' | 'Socio';
 
 export function livello(a: AssettoPermessi | null | undefined): Livello {
@@ -172,7 +172,7 @@ export function livello(a: AssettoPermessi | null | undefined): Livello {
 
 /**
  * Riassunto in italiano di ciò che una persona può fare, per la scheda nel
- * menu e per l'elenco account. Esempio: "Scrive news ed eventi · Revisiona le news".
+ * menu e per l’elenco account. Esempio: "Scrive news ed eventi · Revisiona le news".
  */
 export function riassunto(a: AssettoPermessi | null | undefined): string {
   if (!a) return 'Area personale e newsletter';
@@ -191,7 +191,7 @@ export function riassunto(a: AssettoPermessi | null | undefined): string {
   else if (modifica.length) parti.push(`Modifica ${elenca(modifica)} altrui`);
   const admin = AREE_PERMESSI[3].voci.filter((v) => a.permessi.includes(v.chiave)).map((v) => v.breve.toLowerCase());
   if (admin.length) parti.push(admin.join(', ').replace(/^./, (c) => c.toUpperCase()));
-  return parti.join(' · ');
+  return parti.join('. ');
 }
 
 /** Modello che corrisponde esattamente all'assetto, se c'è. */

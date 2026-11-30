@@ -44,7 +44,7 @@ export function completa(ricevuti: Partial<ContenutiSito> | null | undefined): C
     return b ?? a;
   };
   const c = unisci(base, ricevuti) as ContenutiSito;
-  // I pilastri sono sempre quattro, nell'ordine delle chiavi fisse.
+  // I pilastri sono sempre quattro, nell’ordine delle chiavi fisse.
   c.pilastri = base.pilastri.map((p) => ({ ...p, ...(c.pilastri.find((x) => x.chiave === p.chiave) ?? {}) }));
   return c;
 }

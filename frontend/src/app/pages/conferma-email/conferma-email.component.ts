@@ -30,7 +30,7 @@ type Stato = 'attesa' | 'ok' | 'errore';
             <div class="check">✓</div>
             <h1>Email confermata!</h1>
             <p>{{ messaggio() }}</p>
-            <a href="/login" class="cta">Accedi all'area riservata</a>
+            <a href="/login" class="cta">Accedi all’area riservata</a>
           }
           @case ('errore') {
             <div class="cross">!</div>

@@ -101,7 +101,7 @@ export class ContenutiAdminComponent implements OnInit {
     { chiave: 'legali', nome: 'Pagine legali', descrizione: 'Privacy, cookie, note legali e accessibilità. Sono bozze: completa le parti tra parentesi quadre e falle verificare a un legale prima della pubblicazione.' }
   ];
 
-  /** Le pagine legali, nell'ordine in cui compaiono nel piè di pagina. */
+  /** Le pagine legali, nell’ordine in cui compaiono nel piè di pagina. */
   readonly pagineLegali: { chiave: ChiaveLegale; percorso: string }[] =
     (Object.keys(PERCORSI_LEGALI) as ChiaveLegale[]).map((k) => ({ chiave: k, percorso: PERCORSI_LEGALI[k] }));
   daCompletare(testo: string): boolean { return daCompletare(testo); }
@@ -114,15 +114,15 @@ export class ContenutiAdminComponent implements OnInit {
   readonly reti = RETI;
   readonly sloganMax = SLOGAN_MAX;
 
-  /** Bozza in lavorazione (condivisa con l'anteprima). */
+  /** Bozza in lavorazione (condivisa con l’anteprima). */
   get b(): ContenutiSito { return this.servizio.bozza()!; }
 
   readonly salvataggio = signal(false);
 
-  /** La bozza è pronta (si crea all'apertura della pagina). */
+  /** La bozza è pronta (si crea all’apertura della pagina). */
   servizioPronto(): boolean { return this.servizio.bozza() !== null; }
 
-  /** Scelte per "in evidenza": i contenuti pubblicati, più l'opzione automatica. */
+  /** Scelte per "in evidenza": i contenuti pubblicati, più l’opzione automatica. */
   readonly opzioniNews = computed<OpzioneSelezione[]>(() => [
     { valore: '', etichetta: 'Automatico: la più recente' },
     ...this.vetrina.ultime().map((n) => ({ valore: String(n.id), etichetta: n.titolo }))
@@ -133,7 +133,7 @@ export class ContenutiAdminComponent implements OnInit {
   ]);
 
   ngOnInit(): void {
-    // Tornando dall'anteprima la bozza è ancora qui; altrimenti si parte da quanto pubblicato.
+    // Tornando dall’anteprima la bozza è ancora qui; altrimenti si parte da quanto pubblicato.
     this.servizio.anteprima.set(null);
     if (!this.servizio.bozza()) this.servizio.bozza.set(copia(this.servizio.contenuti()));
     this.vetrina.carica();

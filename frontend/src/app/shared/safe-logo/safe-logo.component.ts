@@ -28,7 +28,7 @@ import { Component, Input, HostListener, signal } from '@angular/core';
          [style.transform]="tilt()"
          xmlns="http://www.w3.org/2000/svg"
          role="img"
-         aria-label="FIDC — Cassaforte digitale: innovazione custodita in sicurezza">
+         aria-label="Cassaforte digitale della Federazione: innovazione custodita in sicurezza">
 
       <defs>
         <!-- Gradiente accent: purple → peach (ammesso, solo colori palette) -->

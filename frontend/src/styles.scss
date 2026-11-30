@@ -1,3 +1,16 @@
+/* Hallmark · checked: 2026-11-30 · genre: editorial (inferred) · job: join · hero: Settled (/), Banner (/eventi, /news, /eventi/:id, /news/:id, /privacy, /cookie, /note-legali, /accessibilita, /area-personale) · nav: edge-aligned, the mark, eight anchors and two actions · footer: a mast, the mark over contacts and the Federation links
+ * floor: fixed 40 (field edges, 3 veils), 15 (focus rings), 34, 50, 19 (tab titles, labels), 63 (dots, dashes), 54 (data lines under titles, 404), 10a (bars, nav underline, skip link), 26a (theme builder) · open: 58 (owner copy, see DESIGN.md) and 56 (backoffice sidebar and topbar stick in separate columns)
+ * reflex fixed: 11 (one hover signal), 29 (about-band halo and rings, veil 3 disc), 47c (project stripes), 39b (44px controls), 66 (veil 2 clock strip), 3 (side stripes on cards), 75 (mark name at 12px) · structural printed: 3, 8, 44c, 58, 79, 85
+ * built: the project · redesign: polish · finish-review: in-thread · v2.0.0 */
+/* Hallmark · waive 80 · the safe, the emblems and the people come from the locked system in DESIGN.md · the Federation draws its own people and emblems; photographs arrive only when the owners supply them */
+/* Hallmark · waive 38iii · once, in the hero slogan, revealed by the decryption · the second sentence of the Federation slogan carries the peach accent as its signature */
+/* Hallmark · waive 9 · veil 1 alternates blue, cream and purple bands as DESIGN.md locks · the institutional veil of the Federation separates every section by a change of band */
+/* Hallmark · waive 3 · four pillar cards, each led by its own scene illustration · the four pillars of the Federation weigh the same; only a full redesign would vary them */
+/* Hallmark · waive 85 · job: join, and the newsletter is how a visitor follows the Federation · the home closes on the newsletter band because joining and following are the same job */
+/* Hallmark · waive 39b · floating-label fields of the sign-in forms stand 58px and sit alone in their row · the label rides inside the field, so the field needs the room */
+/* Hallmark · reworded "Dicembre 2026 · 2 eventi" to "Dicembre 2026" · 63 names the dot; the count moved to its own line under the heading */
+/* Hallmark · reworded "Emblema dell'hero" to "Emblema dell’hero" · F1, typographic apostrophes in every fixed text */
+/* Hallmark · dropped the clock and the "Rete della Federazione operativa" strip in veil 2 · 66 names a locale strip, and that status was never measured */
 // =============================================================================
 //  frontend/src/styles.scss
 //  Design system globale FIDC (UI v2).
@@ -35,8 +48,9 @@ html, body {
   text-rendering: optimizeLegibility;
 }
 
-// Nessuno scorrimento orizzontale, mai: è un requisito (360px–1920px+).
-body { overflow-x: clip; }
+// Nessuno scorrimento orizzontale, mai: è un requisito (320px–1920px+).
+// Su entrambi: `clip` non crea un contenitore di scorrimento, quindi sticky funziona.
+html, body { overflow-x: clip; }
 
 fidc-root {
   display: block;
@@ -59,6 +73,9 @@ h1, h2, h3, h4 {
   line-height: 1.12;
   letter-spacing: -.012em;
   text-wrap: balance;
+  // Una parola lunga ("Cybersicurezza") va a capo invece di uscire a 320px.
+  overflow-wrap: break-word;
+  min-width: 0;
 }
 h2 { font-size: clamp(1.9rem, 1.2rem + 2.4vw, 3rem); }
 h3 { font-size: clamp(1.2rem, 1.05rem + .5vw, 1.45rem); line-height: 1.18; }
@@ -80,11 +97,12 @@ h1[tabindex='-1']:focus { outline: none; }
 
 // Salto al contenuto per chi naviga da tastiera.
 .skip-link {
-  position: absolute; left: 12px; top: -60px; z-index: 100;
+  position: absolute; left: 12px; top: 12px; z-index: 100;
   padding: 10px 16px; background: var(--c-peach); color: var(--c-deep-blue);
   font-weight: 600; border-radius: var(--radius);
-  transition: top .2s;
-  &:focus { top: 12px; }
+  transform: translateY(-80px);
+  transition: transform .2s;
+  &:focus { transform: none; }
 }
 
 // Testo solo per i lettori di schermo.
@@ -138,23 +156,23 @@ h1[tabindex='-1']:focus { outline: none; }
   white-space: nowrap;
   cursor: pointer;
   text-decoration: none;
-  transition:
-    transform .25s var(--ease-spatial),
-    box-shadow .25s var(--ease-spatial),
-    background-color .2s, color .2s, border-color .2s;
+  // Solo colori in transizione: l'anello di fuoco (box-shadow) compare subito.
+  transition: background-color .2s, color .2s, border-color .2s;
 
-  // Riempimento che sale dal basso all'hover: un segnale di "attivazione".
+  // Un solo segnale all'hover: il riempimento che sale dal basso.
+  // Di base è il colore del testo al 12% (contrasto del testo sempre ≥ 4.5:1).
   &::before {
     content: '';
     position: absolute; inset: 0; z-index: -1;
-    background: var(--_fill, transparent);
+    background: var(--_fill, color-mix(in srgb, var(--_fg) 12%, transparent));
     transform: translateY(101%);
     transition: transform .32s var(--ease-spatial);
   }
 
-  &:hover { transform: translateY(-2px); box-shadow: var(--glow-accent); }
-  &:hover::before { transform: translateY(0); }
-  &:active { transform: translateY(0); }
+  @media (hover: hover) {
+    &:hover::before { transform: translateY(0); }
+  }
+  &:active { transform: translateY(1px); }
   &:focus-visible { outline: none; box-shadow: var(--glow-focus); }
 
   &:disabled, &[aria-disabled='true'] {
@@ -181,7 +199,9 @@ h1[tabindex='-1']:focus { outline: none; }
 // il colore del fondo del tono. Lo calcoliamo per tono.
 // Il testo dell'outline all'hover è il "contrario" del colore del testo:
 // --on-text lo fornisce ogni tono (crema ↔ blu).
-.btn-outline:hover { color: var(--on-text, var(--c-deep-blue)); }
+@media (hover: hover) {
+  .btn-outline:hover { color: var(--on-text, var(--c-deep-blue)); }
+}
 
 // Azione di appoggio: superficie leggera con bordo, mai trasparente al 100%.
 .btn-ghost {
@@ -189,8 +209,10 @@ h1[tabindex='-1']:focus { outline: none; }
   --_fill: var(--accent-soft);
 }
 
-// Bottone compatto (tabelle, barre).
-.btn-sm { min-height: 38px; padding: 8px 14px; font-size: .9rem; }
+// Bottone compatto. Sul sito pubblico resta a 44px (area di tocco);
+// nel backoffice (.app-ui, dentro le tabelle) scende a 38px.
+.btn-sm { min-height: 44px; padding: 10px 16px; font-size: .92rem; }
+.app-ui .btn-sm { min-height: 38px; padding: 8px 14px; font-size: .9rem; }
 
 // Spinner di caricamento dentro un bottone.
 .spinner {
@@ -274,15 +296,20 @@ textarea) {
   padding: 11px 14px;
   color: var(--text);
   background: var(--surface-strong);
-  border: 1px solid var(--surface-border);
+  // Il bordo è il testo del tono al 64%: almeno 3:1 su ogni fondo dei tre veli
+  // (crema, blu, viola, pesca). Calcolato, non a occhio: sotto il 61% non regge.
+  border: 1px solid color-mix(in srgb, var(--text) 64%, transparent);
   border-radius: var(--radius);
-  outline: none;
+  // Anello di fuoco come outline (mai il bordo): riservato trasparente a riposo,
+  // compare subito al fuoco senza spostare nulla.
+  outline: 2px solid transparent;
+  outline-offset: 2px;
   font-size: 1rem;
-  transition: border-color .25s var(--ease-spatial), box-shadow .25s var(--ease-spatial);
+  transition: border-color .2s;
 
   &::placeholder { color: var(--text-muted); }
-  &:hover { border-color: var(--line-strong); }
-  &:focus { border-color: var(--signal); box-shadow: var(--glow-focus); }
+  &:hover { border-color: var(--text); }
+  &:focus { border-color: var(--text); outline-color: var(--signal); }
   &:disabled { opacity: .6; cursor: not-allowed; }
 }
 textarea { resize: vertical; min-height: 110px; }
@@ -316,16 +343,17 @@ select:-webkit-autofill {
    RIVELAZIONE ALLO SCORRIMENTO (direttiva fidcReveal)
    Parte solo quando l'elemento entra nella finestra: nessuna animazione
    sprecata fuori dal campo visivo. Lo stato iniziale si applica solo se il
-   JavaScript è attivo (classe .reveal-armed), così senza JS tutto è visibile.
+   JavaScript è attivo (html.js, aggiunta in main.ts, più .reveal-armed dalla
+   direttiva), così senza JS tutto è visibile.
    ============================================================================= */
-.reveal-armed {
+.js .reveal-armed {
   opacity: 0;
   transform: translateY(18px);
   transition:
     opacity .7s var(--ease-spatial) var(--reveal-delay, 0ms),
     transform .7s var(--ease-spatial) var(--reveal-delay, 0ms);
 }
-.reveal-armed.is-visible { opacity: 1; transform: none; }
+.js .reveal-armed.is-visible { opacity: 1; transform: none; }
 
 // ---- Barre di scorrimento -----------------------------------------------------
 * { scrollbar-color: var(--c-purple) transparent; scrollbar-width: thin; }
@@ -354,7 +382,7 @@ select:-webkit-autofill {
     animation-iteration-count: 1 !important;
     transition-duration: .01ms !important;
   }
-  .reveal-armed { opacity: 1; transform: none; }
+  .js .reveal-armed { opacity: 1; transform: none; }
   @supports (view-transition-name: none) {
     ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
   }

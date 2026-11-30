@@ -79,7 +79,7 @@ const VUOTO: NewsForm = {
         <p>{{ f.notaRevisione }}</p>
       </div>
       <p class="flusso-info" *ngIf="!f.id && !flusso.pubblicaDaSe">
-        Quando la invii, la news passa a chi la revisiona: sarà pubblicata dopo l'approvazione.
+        Quando la invii, la news passa a chi la revisiona: sarà pubblicata dopo l’approvazione.
       </p>
       <form (ngSubmit)="salva(statoPrincipale(f))" #fr="ngForm">
         <div class="grid">
@@ -112,7 +112,7 @@ const VUOTO: NewsForm = {
         <div class="actions">
           <button type="button" class="ghost" (click)="annulla()">Annulla</button>
           <ng-container *ngIf="revisioneInCorso(f); else azioniAutore">
-            <button type="button" class="ghost" [disabled]="salvataggio()" (click)="rimandaDalModulo(f)">Rimanda all'autore</button>
+            <button type="button" class="ghost" [disabled]="salvataggio()" (click)="rimandaDalModulo(f)">Rimanda all’autore</button>
             <button type="submit" class="primary" [disabled]="salvataggio() || fr.invalid">
               {{ salvataggio() ? 'Salvataggio…' : 'Approva e pubblica' }}
             </button>
@@ -159,7 +159,7 @@ const VUOTO: NewsForm = {
           <tr *ngFor="let n of visibili()">
             <td class="t">{{ n.titolo }}</td>
             <td><span class="tag">{{ etichetta(n.pilastro) }}</span></td>
-            <td>{{ n.dataPubblicazione ? (n.dataPubblicazione | date:'dd/MM/yyyy') : '—' }}</td>
+            <td>{{ n.dataPubblicazione ? (n.dataPubblicazione | date:'dd/MM/yyyy') : 'Non pubblicata' }}</td>
             <td>
               <span class="state" [ngClass]="classeStato(n)" [attr.title]="n.notaRevisione || null">{{ etichetta2(n) }}</span>
             </td>
@@ -350,11 +350,11 @@ export class NewsAdminComponent implements OnInit {
     });
   }
 
-  /** Rimanda una news all'autore con una nota obbligatoria. */
+  /** Rimanda una news all’autore con una nota obbligatoria. */
   async rimanda(n: News): Promise<void> {
     const nota = await this.dialogo.chiedi({
       titolo: 'Rimandare la news all\'autore?',
-      messaggio: `"${n.titolo}" torna all'autore con la tua nota e non sarà pubblicata finché non la rimanda in revisione.`,
+      messaggio: `"${n.titolo}" torna all’autore con la tua nota e non sarà pubblicata finché non la rimanda in revisione.`,
       azione: 'Rimanda',
       campo: { etichetta: 'Nota per l\'autore', segnaposto: 'Che cosa va corretto o completato?', obbligatorio: true }
     });
@@ -369,7 +369,7 @@ export class NewsAdminComponent implements OnInit {
     });
   }
 
-  /** "Rimanda all'autore" dal modulo di revisione. */
+  /** "Rimanda all’autore" dal modulo di revisione. */
   rimandaDalModulo(f: NewsForm): void {
     const n = this.news().find((x) => x.id === f.id);
     if (n) this.rimanda(n);

@@ -48,7 +48,7 @@ import { AvvisiService } from '../../shared/avvisi/avvisi.service';
         <tbody>
           <tr *ngFor="let i of iscritti()">
             <td class="t">{{ i.email }}</td>
-            <td>{{ i.nome || '—' }}</td>
+            <td>{{ i.nome || 'Non indicato' }}</td>
             <td><span class="state" [class.on]="i.attiva">{{ i.attiva ? 'Attivo' : 'Disiscritto' }}</span></td>
             <td>{{ i.createdAt | date:'dd/MM/yyyy' }}</td>
             <td class="right">

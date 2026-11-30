@@ -38,7 +38,7 @@
   input:active:not(:disabled) + .casella { transform: scale(.92); }
   // Inclusa nella Direzione o senza prerequisito: si vede, ma non si tocca.
   input:disabled { cursor: not-allowed; }
-  input:disabled + .casella { opacity: .45; }
+  input:disabled + .casella { opacity: .45; cursor: not-allowed; }
   input:disabled:not(:checked) + .casella { border-style: dashed; }
 }
 
@@ -121,7 +121,7 @@ label.check.direzione { margin-bottom: 22px; border-style: solid; border-color: 
 // ---- Barra delle modifiche in sospeso --------------------------------------------------
 .sospese {
   position: fixed; z-index: 30; left: 50%; bottom: 20px; transform: translateX(-50%);
-  width: min(760px, calc(100vw - 32px));
+  width: min(760px, calc(100% - 32px));
   display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 20px;
   padding: 14px 18px;
   background: var(--canvas-bg); color: var(--text);

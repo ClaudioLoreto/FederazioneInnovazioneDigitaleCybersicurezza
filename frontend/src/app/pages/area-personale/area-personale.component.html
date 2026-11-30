@@ -9,7 +9,7 @@
           <span aria-current="page">La mia area</span>
         </nav>
         <h1>{{ nomeMostrato() ? 'Ciao, ' + nomeMostrato() : 'La mia area' }}</h1>
-        <p class="sottotitolo">I tuoi eventi, il profilo, la newsletter e la sicurezza dell'account.</p>
+        <p class="sottotitolo">I tuoi eventi, il profilo, la newsletter e la sicurezza dell’account.</p>
         <div class="apertura-azioni">
           @if (auth.haBackoffice()) {
             <a class="btn-primary" routerLink="/admin">Vai al backoffice</a>
@@ -43,14 +43,14 @@
                 <span class="m">{{ e.dataInizio | date:'MMM yyyy' }}</span>
               </time>
               <div class="me-corpo">
+                <h3><a [routerLink]="['/eventi', e.id]">{{ e.titolo }}</a></h3>
                 <p class="me-meta">
                   <span class="badge">{{ etichetta(e.pilastro) }}</span>
                   @if (imminenza(e); as q) { <span class="badge" [class.badge-strong]="vicino(e)">{{ q }}</span> }
                 </p>
-                <h3><a [routerLink]="['/eventi', e.id]">{{ e.titolo }}</a></h3>
-                <p class="me-luogo">{{ e.dataInizio | date:'EEEE d MMMM, HH:mm' }} · {{ e.luogo }}</p>
+                <p class="me-luogo">{{ e.dataInizio | date:'EEEE d MMMM, HH:mm' }}, {{ e.luogo }}</p>
               </div>
-              <button type="button" class="btn-ghost btn-sm" (click)="annullaIscrizione(e)">Annulla l'iscrizione</button>
+              <button type="button" class="btn-ghost btn-sm" (click)="annullaIscrizione(e)">Annulla l’iscrizione</button>
             </article>
           } @empty {
             <div class="vuoto">
@@ -78,7 +78,7 @@
           <label><span>Nome</span><input name="nome" [(ngModel)]="nome" required maxlength="60" autocomplete="given-name" /></label>
           <label><span>Cognome</span><input name="cognome" [(ngModel)]="cognome" required maxlength="60" autocomplete="family-name" /></label>
           <label><span>Email</span><input [value]="email()" readonly aria-describedby="nota-email" /></label>
-          <p class="nota" id="nota-email">Per cambiare l'indirizzo email scrivi alla segreteria: serve a proteggere il tuo account.</p>
+          <p class="nota" id="nota-email">Per cambiare l’indirizzo email scrivi alla segreteria: serve a proteggere il tuo account.</p>
           @if (!profiloDisponibile()) { <p class="nota avviso-nota">Il profilo non si può salvare in questo momento.</p> }
           <button type="submit" class="btn-primary" [disabled]="salvaProfilo() || fp.invalid || !profiloDisponibile()">
             {{ salvaProfilo() ? 'Salvataggio…' : 'Salva il profilo' }}
@@ -102,7 +102,7 @@
             <p class="nota">Iscrivendoti acconsenti a ricevere la newsletter. <a routerLink="/privacy">Informativa sulla privacy</a></p>
           }
         } @else {
-          <p class="nota">Lo stato dell'iscrizione non è disponibile in questo momento. Puoi sempre cancellarti dal collegamento in fondo a ogni email.</p>
+          <p class="nota">Lo stato dell’iscrizione non è disponibile in questo momento. Puoi sempre cancellarti dal collegamento in fondo a ogni email.</p>
         }
       </section>
 
@@ -137,7 +137,7 @@
           @if (account(); as a) { <div><dt>Iscritto dal</dt><dd>{{ a.createdAt | date:'d MMMM yyyy' }}</dd></div> }
         </dl>
         <p class="nota">Puoi chiedere una copia dei tuoi dati o la loro correzione: trovi come nell'<a routerLink="/privacy">informativa sulla privacy</a>.</p>
-        <button type="button" class="btn-ghost" (click)="eliminaAccount()">Elimina l'account</button>
+        <button type="button" class="btn-ghost" (click)="eliminaAccount()">Elimina l’account</button>
       </section>
     </div>
   </section>

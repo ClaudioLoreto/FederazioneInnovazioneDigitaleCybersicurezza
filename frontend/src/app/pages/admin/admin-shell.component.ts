@@ -3,7 +3,7 @@
 //  Telaio del backoffice: menu laterale, barra utente e area dei contenuti.
 //  Tutte le schermate riservate vengono disegnate dentro <router-outlet>, così
 //  la navigazione resta ferma mentre cambia solo il contenuto.
-//  Accessibile solo dietro l'AuthGuard.
+//  Accessibile solo dietro l’AuthGuard.
 // =============================================================================
 
 import { Component, computed, effect, inject, signal } from '@angular/core';
@@ -17,7 +17,7 @@ import { Permesso, permessiArea } from '../../shared/permessi';
   standalone: true,
   imports: [RouterOutlet, RouterLink, RouterLinkActive, AnimatedLogoComponent],
   template: `
-  <div class="shell" [class.menu-aperto]="menuAperto()" [class.compatto]="compatto()">
+  <div class="shell app-ui" [class.menu-aperto]="menuAperto()" [class.compatto]="compatto()">
 
     <!-- Comando del menu su schermo stretto. -->
     <button type="button" class="menu-toggle" (click)="menuAperto.set(!menuAperto())"
@@ -107,7 +107,7 @@ import { Permesso, permessiArea } from '../../shared/permessi';
 
     /* ---- Menu laterale ---- */
     .sidebar {
-      position: sticky; top: 0; height: 100vh;
+      position: sticky; top: 0; height: 100vh; height: 100dvh;
       display: flex; flex-direction: column; gap: 8px;
       padding: 20px 14px;
       background: color-mix(in srgb, var(--canvas-bg) 88%, transparent);
@@ -175,7 +175,7 @@ import { Permesso, permessiArea } from '../../shared/permessi';
     .avatar {
       width: 40px; height: 40px; flex: 0 0 auto; display: grid; place-items: center;
       font-family: var(--font-display); font-weight: 700;
-      background: var(--B-bg); color: var(--B-text); border-radius: var(--radius);
+      background: var(--c-purple); color: var(--c-cream); border-radius: var(--radius);
     }
     .ruolo-badge { font-size: .85rem; color: var(--signal); font-weight: 600; }
     .topbar-azioni { display: flex; align-items: center; gap: 10px; }
