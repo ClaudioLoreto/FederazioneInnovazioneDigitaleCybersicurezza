@@ -3,6 +3,8 @@
 > **FONTE DI VERITÀ OPERATIVA.** Da consultare a OGNI sessione, prima di scrivere codice.
 > Per le regole immutabili (palette, stack, flusso) vedi `CLAUDE_PROJECT_STANDARDS.md`.
 > Per lo schema DB vedi `DATABASE_ARCHITECTURE.md`. Per gli agenti vedi `AGENTS.md`.
+> Per gli strumenti di design (Hallmark e simili) vale `DESIGN.md`: blocca palette, font,
+> veli, marchio ed emblemi, così nessuno strumento li sostituisce con un suo tema.
 >
 > **Guide operative** (avvio, credenziali, struttura, lavori aperti): cartella `docs/`,
 > indice in `README.md`. Chi arriva dopo (persona o agente) parte da `docs/PER-AGENTI.md`.
